@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="es" data-num-scale="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#161b22" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Construction 6" />
+  <title>Construction 6 — Todo en 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      --num-scale: 1;
+      --bg-page: #090c10;
+      --bg-shell: #161b22;
+      --bg-panel: #1f242d;
+      --bg-input: #0d1117;
+      --bg-lcd: #b8c7a7;
+      --lcd-text: #050805;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #30363d;
+      --accent: #f59e0b;
+      --accent-teal: #0f766e;
+      --accent-orange: #c25912;
+      --accent-blue: #1d4ed8;
+      --accent-green: #10b981;
+      --danger: #dc2626;
+    }
+
+    html[data-num-scale="large"] {
+      --num-scale: 1.22;
+    }
+
+    body.light-theme {
+      --bg-page: #eef2f6;
+      --bg-shell: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .m5-shell {
+      width: 100%;
+      max-width: 560px;
+      margin: 4px auto 28px;
+      padding: 16px;
+      border-radius: 20px;
+      background-color: var(--bg-shell);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .m5-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .m5-brand-heading {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .m5-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .m5-mini-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .m5-install-btn {
+      background-color: var(--accent-green);
+      border: none;
+      color: #06281e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .m5-status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .m5-status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .m5-status-pill.is-ok {
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .m5-action-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .m5-act-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+    }
+
+    .m5-act-voice { background-color: #7c3aed; }
+    .m5-act-voice.listening { background-color: #e11d48; }
+    .m5-act-read { background-color: #2563eb; }
+    .m5-act-read.muted { background-color: #475569; }
+    .m5-act-reset { background-color: #334155; }
+
+    .m5-lcd {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: #b8c7a7;
+      color: #050805;
+      border: 2px solid #7d9168;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .m5-lcd-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .m5-lcd-step {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m5-lcd-main {
+      margin-top: 8px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: calc(2.25rem * var(--num-scale));
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .m5-detail-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+
+    .m5-detail-title {
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #60a5fa;
+      text-transform: uppercase;
+    }
+
+    .m5-detail-text {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    body.light-theme .m5-detail-text {
+      color: #0f172a;
+    }
+
+    .m5-c-neto {
+      color: #34d399;
+      font-weight: 900;
+    }
+
+    .m5-c-total {
+      color: #38bdf8;
+      font-weight: 900;
+    }
+
+    .m5-c-seat {
+      color: #f472b6;
+      font-weight: 900;
+    }
+
+    .m5-c-amber {
+      color: #fbbf24;
+      font-weight: 900;
+    }
+
+    .m5-scheme-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .m5-scheme-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .m5-scheme-factor {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 900;
+    }
+
+    .m5-scheme-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background-color: #090d14;
+    }
+
+    .m5-drawer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .m5-drawer-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .m5-stud-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .m5-step-chip {
+      min-height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .m5-step-chip.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #090d16;
+    }
+
+    .m5-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .m5-drawer-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .m5-drawer-field label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m5-drawer-field input {
+      width: 100%;
+      min-height: 32px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: calc(0.82rem * var(--num-scale));
+      font-weight: 800;
+    }
+
+    .m5-group-label {
+      margin: 12px 0 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .m5-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .m5-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .m5-geo-btn {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid transparent;
+      background-color: var(--accent-orange);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .m5-geo-btn.teal {
+      background-color: var(--accent-teal);
+    }
+
+    .m5-geo-btn.is-active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5);
+    }
+
+    .m5-unit-btn {
+      min-height: 38px;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .m5-unit-btn.active {
+      background-color: #38bdf8;
+      color: #090d16;
+    }
+
+    .m5-mem-btn {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .m5-mem-btn.danger {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .m5-num-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: calc(1.15rem * var(--num-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .m5-num-btn.op {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .m5-num-btn.eq {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #06281e;
+    }
+
+    .m5-toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background-color: #0f172a;
+      color: #34d399;
+      border: 1px solid #10b981;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .m5-toast.show {
+      display: block;
+    }
+
+    .m5-lcd,
+    .m5-lcd *,
+    [class*="lcd"],
+    [class*="lcd"] * {
+      color: #050805 !important;
+      -webkit-text-fill-color: #050805 !important;
+      text-shadow: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="m5-shell" aria-label="Calculadora Construction 6">
+    <div class="m5-top-row">
+      <h1 class="m5-brand-heading">CONSTRUCTION 6</h1>
+      <div class="m5-top-actions">
+        <button id="m5ScaleBtn" type="button" class="m5-mini-btn" title="Tamaño de números">A+</button>
+        <button id="m5ThemeBtn" type="button" class="m5-mini-btn" title="Cambiar tema">☀️</button>
+        <button id="m5CopyBtn" type="button" class="m5-mini-btn" title="Copiar lectura">📋</button>
+        <button id="m5InstallBtn" type="button" class="m5-install-btn">Instalar App</button>
+      </div>
+    </div>
+
+    <div class="m5-status-pills">
+      <span id="m5PillOffline" class="m5-status-pill">VERIFICANDO</span>
+      <span id="m5PillUnit" class="m5-status-pill">UNIDAD: cm</span>
+      <span id="m5PillVoice" class="m5-status-pill">VOZ: LISTA</span>
+    </div>
+
+    <div class="m5-action-row">
+      <button id="m5BtnVoice" type="button" class="m5-act-btn m5-act-voice">Voz: Dictar</button>
+      <button id="m5BtnRead" type="button" class="m5-act-btn m5-act-read">Leer: ON</button>
+      <button id="m5BtnReset" type="button" class="m5-act-btn m5-act-reset">Reiniciar</button>
+    </div>
+
+    <div class="m5-lcd" style="background-color:#b8c7a7 !important; color:#050805 !important;" role="region" aria-label="Visor de cálculo Construction 6">
+      <div class="m5-lcd-top" style="color:#050805 !important;">
+        <span id="m5LcdMode" style="color:#050805 !important;">ESTANDAR</span>
+        <span id="m5LcdMem" class="tabular-nums" style="color:#050805 !important;">M: 0</span>
+      </div>
+      <div id="m5LcdStep" class="m5-lcd-step" style="color:#050805 !important;">Corrida + Caída -&gt; aprieta Diag. o Pend. % (o pon Subida)</div>
+      <div id="m5LcdValue" class="m5-lcd-main tabular-nums" style="color:#050805 !important;">0</div>
+    </div>
+
+    <div class="m5-detail-box">
+      <div class="m5-detail-title">DETALLE DE OBRA</div>
+      <div id="m5DetailText" class="m5-detail-text">
+        Toca un modo de obra para desplegar sus opciones · Tabique con modulado a 40, 50, 60 cm y 16" · Pie derecho central incluido.
+      </div>
+    </div>
+
+    <div class="m5-scheme-box" aria-label="Esquema técnico en vivo">
+      <div class="m5-scheme-head">
+        <span id="m5SchemeTitle">Esquema de vertiente (viga central, tabique, run, diagonal y alero)</span>
+        <span id="m5SchemeFactor" class="m5-scheme-factor">Factor: 1.0000</span>
+      </div>
+      <svg id="m5SchemeSvg" class="m5-scheme-svg" viewBox="0 0 600 256" role="img" aria-label="Esquema técnico">
+        <!-- 1. SUBIDA -->
+        <g id="m5SvgSubidaGroup">
+          <line x1="120" y1="186" x2="430" y2="186" stroke="#334155" stroke-width="2" stroke-dasharray="5,5" />
+          <line x1="430" y1="186" x2="430" y2="56" stroke="#34d399" stroke-width="6" stroke-linecap="round" />
+          <line x1="421" y1="56" x2="439" y2="56" stroke="#34d399" stroke-width="2.5" />
+          <line x1="421" y1="186" x2="439" y2="186" stroke="#34d399" stroke-width="2.5" />
+          <line x1="120" y1="186" x2="430" y2="56" stroke="#64748b" stroke-width="3" stroke-dasharray="6,4" />
+          <circle cx="430" cy="56" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.5" />
+          <circle cx="430" cy="186" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.5" />
+          <text x="275" y="30" fill="#34d399" font-size="13.5" font-weight="900" text-anchor="middle">● SUBIDA VERTICAL (RISE)</text>
+          <text id="m5SvgSubMainTxt" x="444" y="114" fill="#34d399" font-size="13" font-weight="900" text-anchor="start">● Subida: 0.0 cm</text>
+          <text id="m5SvgSubPostTxt" x="444" y="136" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="start">● Pie der.: 0.0 cm</text>
+          <text id="m5SvgSubRunTxt" x="255" y="210" fill="#94a3b8" font-size="12" font-weight="800" text-anchor="middle">Corrida: 0.0 cm · Diag.: 0.0 cm</text>
+        </g>
+
+        <!-- 2. CORRIDA -->
+        <g id="m5SvgCorridaGroup" style="display:none;">
+          <line x1="410" y1="176" x2="410" y2="58" stroke="#334155" stroke-width="2" stroke-dasharray="5,5" />
+          <line x1="90" y1="176" x2="410" y2="58" stroke="#64748b" stroke-width="3" stroke-dasharray="6,4" />
+          <line x1="120" y1="158" x2="410" y2="158" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+          <line x1="72" y1="158" x2="120" y2="158" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" />
+          <line x1="120" y1="148" x2="120" y2="168" stroke="#38bdf8" stroke-width="2.5" />
+          <line x1="410" y1="148" x2="410" y2="168" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="120" cy="158" r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+          <circle cx="410" cy="158" r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+          <text x="265" y="30" fill="#38bdf8" font-size="13.5" font-weight="900" text-anchor="middle">● CORRIDA HORIZONTAL (RUN)</text>
+          <text id="m5SvgCorMainTxt" x="265" y="190" fill="#38bdf8" font-size="13" font-weight="900" text-anchor="middle">● Corrida: 0.0 cm</text>
+          <text id="m5SvgCorAleroTxt" x="96" y="136" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">● Alero: +0 cm</text>
+          <text id="m5SvgCorInfoTxt" x="265" y="216" fill="#94a3b8" font-size="11.5" font-weight="800" text-anchor="middle">Subida: 0.0 cm · Diag. pura: 0.0 cm</text>
+        </g>
+
+        <!-- 3. DIAGONAL / CABIO -->
+        <g id="m5SvgDiagGroup" style="display:none;">
+          <line x1="115" y1="176" x2="435" y2="176" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,5" />
+          <line x1="435" y1="176" x2="435" y2="62" stroke="#34d399" stroke-width="2" stroke-dasharray="4,4" />
+          <rect x="429" y="46" width="12" height="132" rx="2" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2" />
+          <line x1="72" y1="191" x2="435" y2="62" stroke="#34d399" stroke-width="7" stroke-linecap="round" />
+          <circle cx="115" cy="176" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.5" />
+          <circle cx="435" cy="62" r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+          <text x="300" y="28" fill="#34d399" font-size="13.5" font-weight="900" text-anchor="middle">● DIAGONAL Y LARGO DE CABIO</text>
+          <text id="m5SvgDiagPureTxt" x="225" y="92" fill="#34d399" font-size="12.5" font-weight="900" text-anchor="middle">● Diag. pura: 0.0 cm</text>
+          <text id="m5SvgDiagNetTxt" x="225" y="114" fill="#fbbf24" font-size="12" font-weight="900" text-anchor="middle">● Cabio neto: 0.0 cm</text>
+          <text id="m5SvgDiagTotalTxt" x="300" y="214" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle">● Total c/ alero: 0.0 cm · Factor: 1.0000</text>
+        </g>
+
+        <!-- 4. PENDIENTE % -->
+        <g id="m5SvgPendGroup" style="display:none;">
+          <line x1="110" y1="178" x2="470" y2="178" stroke="#38bdf8" stroke-width="3" />
+          <line x1="470" y1="178" x2="470" y2="68" stroke="#34d399" stroke-width="2.5" stroke-dasharray="4,4" />
+          <line x1="110" y1="178" x2="470" y2="68" stroke="#f472b6" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 175 178 A 65 65 0 0 0 162 162" fill="none" stroke="#fbbf24" stroke-width="3" />
+          <circle cx="110" cy="178" r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+          <text x="300" y="28" fill="#f472b6" font-size="13.5" font-weight="900" text-anchor="middle">● PENDIENTE % Y ÁNGULO DE CORTE</text>
+          <text id="m5SvgPendPctTxt" x="295" y="96" fill="#f472b6" font-size="14" font-weight="900" text-anchor="middle">● Pendiente: 0.0%</text>
+          <text id="m5SvgPendAngTxt" x="206" y="160" fill="#fbbf24" font-size="12.5" font-weight="900" text-anchor="start">● Ángulo: 0.0°</text>
+          <text id="m5SvgPendPitchTxt" x="300" y="210" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle">Caída: 0" en 12 · Factor: 1.0000</text>
+        </g>
+
+        <!-- 5. RAFTER (palo dinámico con corte en punta corregido, muesca y cota de huincha) -->
+        <g id="m5SvgRafterGroup" style="display:none;">
+          <line x1="65" y1="184" x2="535" y2="184" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,5" />
+          <rect x="278" y="146" width="54" height="38" rx="2" fill="rgba(148, 163, 184, 0.2)" stroke="#94a3b8" stroke-width="1.8" />
+
+          <g id="m5SvgRafPivot" transform="rotate(0 296 142)">
+            <polygon id="m5SvgRafBeamPoly" points="96,128 496,128 496,156 96,156" fill="rgba(52, 211, 153, 0.28)" stroke="#34d399" stroke-width="2.8" stroke-linejoin="round" />
+            <line id="m5SvgRafTipCutLine" x1="496" y1="128" x2="496" y2="156" stroke="#fbbf24" stroke-width="4" />
+            <line id="m5SvgRafTailCutLine" x1="96" y1="128" x2="96" y2="156" stroke="#38bdf8" stroke-width="3.5" />
+            <polyline id="m5SvgRafSeatNotch" points="282,156 282,146 310,146 310,156" fill="rgba(244, 114, 182, 0.35)" stroke="#f472b6" stroke-width="3.2" />
+
+            <line id="m5SvgRafTapeLine" x1="96" y1="168" x2="282" y2="168" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4,3" />
+            <line id="m5SvgRafTapeStart" x1="96" y1="163" x2="96" y2="173" stroke="#38bdf8" stroke-width="2" />
+            <line id="m5SvgRafTapeEnd" x1="282" y1="163" x2="282" y2="173" stroke="#f472b6" stroke-width="2" />
+
+            <circle id="m5SvgRafSeatDot" cx="282" cy="146" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+          </g>
+
+          <text x="300" y="22" fill="#34d399" font-size="13" font-weight="900" text-anchor="middle">● RAFTER · CORTE DE PUNTA, ÁNGULO Y SENTADERA</text>
+          <text id="m5SvgRafAngleTxt" x="455" y="44" fill="#fbbf24" font-size="11.5" font-weight="900" text-anchor="middle">● Corte punta: 0.0°</text>
+          <text id="m5SvgRafSeatTxt" x="300" y="96" fill="#f472b6" font-size="11.5" font-weight="900" text-anchor="middle">● Sentadera: 0.0 cm (punto rojo ↓)</text>
+          <text id="m5SvgRafTapeTxt" x="185" y="212" fill="#38bdf8" font-size="11.5" font-weight="900" text-anchor="middle">● Huincha sentadera: 0.0 cm desde cola</text>
+          <text id="m5SvgRafLenTxt" x="435" y="212" fill="#34d399" font-size="11.5" font-weight="900" text-anchor="middle">● Largo: 0.0 cm</text>
+          <text id="m5SvgRafBottomTxt" x="300" y="238" fill="#94a3b8" font-size="11.2" font-weight="800" text-anchor="middle">Pitch: 0.00" en 12 · Factor: 1.0000</text>
+        </g>
+
+        <!-- 6. VIGA CENTRAL / SENTADERA TRANSVERSAL -->
+        <g id="m5SvgRidgeGroup" style="display:none;">
+          <line x1="300" y1="24" x2="300" y2="196" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4" />
+
+          <rect x="92" y="132" width="24" height="58" rx="2" fill="rgba(148, 163, 184, 0.2)" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="90" y="124" width="28" height="8" rx="1" fill="#64748b" />
+          <rect x="484" y="132" width="24" height="58" rx="2" fill="rgba(148, 163, 184, 0.2)" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="482" y="124" width="28" height="8" rx="1" fill="#64748b" />
+
+          <rect x="292" y="112" width="16" height="78" rx="2" fill="rgba(251, 191, 36, 0.24)" stroke="#fbbf24" stroke-width="2" />
+          <rect x="284" y="190" width="32" height="5" rx="1" fill="#64748b" />
+
+          <rect x="287" y="44" width="26" height="68" rx="2" fill="rgba(245, 158, 11, 0.28)" stroke="#f59e0b" stroke-width="2.5" />
+          <line x1="287" y1="44" x2="313" y2="112" stroke="#f59e0b" stroke-width="1" opacity="0.5" />
+          <line x1="313" y1="44" x2="287" y2="112" stroke="#f59e0b" stroke-width="1" opacity="0.5" />
+
+          <polygon points="94,116 287,45 287,67 116,129 102,124 94,132" fill="rgba(52, 211, 153, 0.30)" stroke="#34d399" stroke-width="2.8" stroke-linejoin="round" />
+          <polygon points="46,133 94,116 94,132 52,148" fill="rgba(56, 189, 248, 0.34)" stroke="#38bdf8" stroke-width="2.8" stroke-linejoin="round" />
+
+          <polygon points="506,116 313,45 313,67 484,129 498,124 506,132" fill="rgba(52, 211, 153, 0.30)" stroke="#34d399" stroke-width="2.8" stroke-linejoin="round" />
+          <polygon points="554,133 506,116 506,132 548,148" fill="rgba(56, 189, 248, 0.34)" stroke="#38bdf8" stroke-width="2.8" stroke-linejoin="round" />
+
+          <line x1="287" y1="43" x2="287" y2="70" stroke="#ef4444" stroke-width="3" />
+          <line x1="313" y1="43" x2="313" y2="70" stroke="#ef4444" stroke-width="3" />
+
+          <line x1="102" y1="115" x2="102" y2="132" stroke="#f472b6" stroke-width="3.6" />
+          <polyline points="94,132 102,124 116,129" fill="none" stroke="#f472b6" stroke-width="3.2" />
+          <circle cx="102" cy="115" r="4.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+          <line x1="498" y1="115" x2="498" y2="132" stroke="#f472b6" stroke-width="3.6" />
+          <polyline points="506,132 498,124 484,129" fill="none" stroke="#f472b6" stroke-width="3.2" />
+          <circle cx="498" cy="115" r="4.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+          <circle cx="195" cy="86" r="5" fill="#34d399" stroke="#090d14" stroke-width="1.5" />
+          <line x1="195" y1="86" x2="180" y2="71" stroke="#34d399" stroke-width="1.4" stroke-dasharray="3,2" />
+
+          <circle cx="70" cy="132" r="5" fill="#38bdf8" stroke="#090d14" stroke-width="1.5" />
+          <line x1="70" y1="132" x2="70" y2="172" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,2" />
+          <line x1="70" y1="172" x2="352" y2="172" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,2" />
+
+          <line x1="116" y1="162" x2="287" y2="162" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" />
+          <line x1="116" y1="157" x2="116" y2="167" stroke="#38bdf8" stroke-width="2" />
+          <line x1="287" y1="157" x2="287" y2="167" stroke="#38bdf8" stroke-width="2" />
+
+          <text id="m5SvgRidgeTopTxt" x="300" y="18" fill="#fbbf24" font-size="12.5" font-weight="900" text-anchor="middle">● Grosor viga central: 0.0 cm · Desc. ½ viga: -0.00 cm</text>
+          <text id="m5SvgRidgeWallTopTxt" x="300" y="33" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" style="display:none;"></text>
+          <text id="m5SvgRidgeCutTxt" x="172" y="66" fill="#34d399" font-size="12.5" font-weight="900" text-anchor="middle">● Cabio neto: 0.0 cm</text>
+          <text id="m5SvgRidgePlumbTxt" x="430" y="66" fill="#fca5a5" font-size="12" font-weight="800" text-anchor="middle">Corte plomo: 0.0°</text>
+          <text id="m5SvgRidgeSeatTxt" x="115" y="102" fill="#f472b6" font-size="10.5" font-weight="900" text-anchor="middle">● Sentadera 0 cm (punto rojo ↓)</text>
+          <text id="m5SvgRidgeAleroTxt" x="502" y="96" fill="#38bdf8" font-size="11" font-weight="900" text-anchor="middle">● Alero +0 cm</text>
+          <text id="m5SvgRidgeRunTxt" x="202" y="156" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle">● Run neto: 0.0 cm</text>
+          <text id="m5SvgRidgeTotalTxt" x="425" y="180" fill="#38bdf8" font-size="11.5" font-weight="900" text-anchor="middle">● Total c/ alero: 0.0 cm</text>
+          <text id="m5SvgRidgeTabLeftTxt" x="104" y="210" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">Tabique</text>
+          <text x="300" y="210" fill="#fde047" font-size="11" font-weight="800" text-anchor="middle">Apoyo central</text>
+          <text id="m5SvgRidgeTabRightTxt" x="496" y="210" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">Tabique</text>
+          <text id="m5SvgRidgePostTxt" x="300" y="232" fill="#fde047" font-size="11.5" font-weight="800" text-anchor="middle">● Pie derecho: 0.0 cm</text>
+        </g>
+
+        <!-- 7. TABIQUE -->
+        <g id="m5SvgStudGroup" style="display:none;">
+          <rect x="36" y="42" width="528" height="16" rx="2" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.5" />
+          <rect x="36" y="156" width="528" height="16" rx="2" fill="rgba(148, 163, 184, 0.22)" stroke="#94a3b8" stroke-width="1.5" />
+          <g id="m5SvgStudsContainer"></g>
+          <line x1="36" y1="190" x2="564" y2="190" stroke="#38bdf8" stroke-width="2.5" />
+          <text id="m5SvgStudTitle" x="300" y="24" fill="#34d399" font-size="12.5" font-weight="800" text-anchor="middle">● Tabique · Paso 60 cm · Grosor solera 0 cm</text>
+          <text id="m5SvgStudSpan" x="300" y="208" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle">● Largo total: 0.0 cm · Alt: 0.0 cm</text>
+          <text id="m5SvgStudMeta" x="300" y="112" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">● Pies: 0 · Montante: 0.0 cm</text>
+        </g>
+
+        <!-- 8. ESCALERA -->
+        <g id="m5SvgStairGroup" style="display:none;">
+          <line x1="75" y1="176" x2="455" y2="176" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" />
+          <line x1="455" y1="176" x2="455" y2="54" stroke="#34d399" stroke-width="2.2" stroke-dasharray="4,4" />
+          <path id="m5SvgStairPath" d="M 75 176 L 75 144 L 150 144 L 150 114 L 225 114 L 225 84 L 300 84 L 300 54 L 455 54" fill="none" stroke="#34d399" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+          <line id="m5SvgStairLimon" x1="75" y1="176" x2="455" y2="54" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="4,3" />
+          <text id="m5SvgStairTitle" x="300" y="26" fill="#34d399" font-size="13" font-weight="800" text-anchor="middle">● Escalera · 0 peldaños</text>
+          <text id="m5SvgStairRise" x="466" y="116" fill="#34d399" font-size="11.5" font-weight="800" text-anchor="start">● Alt: 0.0 cm</text>
+          <text id="m5SvgStairRun" x="300" y="198" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle">● Recorrido: 0.0 cm · CH 0.0 · H 0.0</text>
+        </g>
+
+        <!-- 9. HORMIGÓN -->
+        <g id="m5SvgConcreteGroup" style="display:none;">
+          <polygon points="82,110 222,64 322,96 182,142" fill="rgba(52, 211, 153, 0.26)" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round" />
+          <polygon points="82,110 182,142 182,182 82,150" fill="rgba(244, 114, 182, 0.16)" stroke="#f472b6" stroke-width="2.2" stroke-linejoin="round" />
+          <polygon points="182,142 322,96 322,136 182,182" fill="rgba(56, 189, 248, 0.20)" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" />
+
+          <circle cx="132" cy="126" r="4.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+          <text x="126" y="140" fill="#fca5a5" font-size="9.5" font-weight="900" text-anchor="end">● Largo</text>
+
+          <circle cx="272" cy="80" r="4.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+          <text x="281" y="75" fill="#fca5a5" font-size="9.5" font-weight="900" text-anchor="start">● Ancho</text>
+
+          <circle cx="82" cy="130" r="4.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+          <text x="74" y="125" fill="#fca5a5" font-size="9.5" font-weight="900" text-anchor="end">● Grosor</text>
+
+          <circle cx="202" cy="103" r="4.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+          <text x="202" y="96" fill="#fca5a5" font-size="9.5" font-weight="900" text-anchor="middle">● Volumen</text>
+
+          <circle cx="426" cy="176" r="13" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="426" cy="176" r="3.8" fill="#38bdf8" />
+          <polygon points="432,128 524,128 505,162 448,162" fill="rgba(251, 191, 36, 0.25)" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round" />
+          <line x1="448" y1="162" x2="426" y2="176" stroke="#f472b6" stroke-width="3" stroke-linecap="round" />
+          <line x1="524" y1="128" x2="548" y2="116" stroke="#f472b6" stroke-width="3" stroke-linecap="round" />
+          <line x1="478" y1="162" x2="472" y2="188" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" />
+
+          <text id="m5SvgConcVolTxt" x="202" y="42" fill="#34d399" font-size="12" font-weight="900" text-anchor="middle">● Largo: 0.00 m · ● Ancho: 0.00 m</text>
+          <text id="m5SvgConcLitrosTxt" x="202" y="208" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle">● Vol: 0.00 m³ · Sacos: 0 · Arena: 0.00 · Ripio: 0.00</text>
+          <text id="m5SvgConcCarrTxt" x="488" y="88" fill="#fbbf24" font-size="11.5" font-weight="900" text-anchor="middle">● Carr. mezcla: ~0</text>
+          <text id="m5SvgConcRipioCarrTxt" x="488" y="106" fill="#34d399" font-size="10.5" font-weight="800" text-anchor="middle">● Arena: ~0 · Ripio: ~0 carr</text>
+          <text id="m5SvgConcCapTxt" x="488" y="208" fill="#f472b6" font-size="11" font-weight="800" text-anchor="middle">● Grosor: 0 cm · Merma +10%</text>
+        </g>
+      </svg>
+
+      <!-- Menú desplegable de RAFTER -->
+      <div id="m5RafterDrawer" class="m5-drawer" style="display:none;" aria-label="Opciones de rafter">
+        <div class="m5-drawer-label">Opciones de Rafter · Grados, Largo y Sentadera</div>
+        <div class="m5-drawer-grid-3">
+          <div class="m5-drawer-field">
+            <label for="m5RafterGrados">● Grados (°)</label>
+            <input id="m5RafterGrados" type="number" step="0.5" min="0" max="85" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5RafterLargoCm">● Largo rafter (cm)</label>
+            <input id="m5RafterLargoCm" type="number" step="1" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5SentaderaCm">● Sentadera ↓ (cm)</label>
+            <input id="m5SentaderaCm" type="number" step="0.5" min="0" inputmode="decimal" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú desplegable de TABIQUE -->
+      <div id="m5StudDrawer" class="m5-drawer" style="display:none;" aria-label="Opciones de tabique">
+        <div class="m5-drawer-label">Opciones de Tabique · Paso / Modulado</div>
+        <div class="m5-stud-steps">
+          <button type="button" class="m5-step-chip" data-m5-step="40">40 cm</button>
+          <button type="button" class="m5-step-chip" data-m5-step="50">50 cm</button>
+          <button type="button" class="m5-step-chip active" data-m5-step="60">60 cm</button>
+          <button type="button" class="m5-step-chip" data-m5-step="40.64">16"</button>
+        </div>
+        <div class="m5-drawer-grid">
+          <div class="m5-drawer-field">
+            <label for="m5GrosorTabique">● Grosor solera (cm)</label>
+            <input id="m5GrosorTabique" type="number" step="0.1" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5AltTabiqueRidge">● Alto tabique (cm)</label>
+            <input id="m5AltTabiqueRidge" type="number" step="1" min="0" inputmode="decimal" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú desplegable de ESCALERA -->
+      <div id="m5StairDrawer" class="m5-drawer" style="display:none;" aria-label="Opciones de escalera">
+        <div class="m5-drawer-label">Opciones de Escalera</div>
+        <div class="m5-drawer-grid">
+          <div class="m5-drawer-field">
+            <label for="m5HuellaCm">● Huella (cm)</label>
+            <input id="m5HuellaCm" type="number" step="0.5" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5ContrahuellaCm">● Contrahuella (cm) · 0=auto</label>
+            <input id="m5ContrahuellaCm" type="number" step="0.5" min="0" inputmode="decimal" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú desplegable de VIGA CENTRAL / SENTADERA / TECHO -->
+      <div id="m5RidgeDrawer" class="m5-drawer" style="display:none;" aria-label="Opciones de viga central y techumbre">
+        <div class="m5-drawer-label">Opciones de Viga Central y Techumbre</div>
+        <div class="m5-drawer-grid-3">
+          <div class="m5-drawer-field">
+            <label for="m5GrosorViga">● Grosor viga (cm)</label>
+            <input id="m5GrosorViga" type="number" step="0.1" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5CaidaPitch">● Caída (" en 12")</label>
+            <input id="m5CaidaPitch" type="number" step="0.5" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5AleroCm">● Alero (cm)</label>
+            <input id="m5AleroCm" type="number" step="1" min="0" inputmode="decimal" value="0" />
+          </div>
+        </div>
+        <div class="m5-drawer-grid">
+          <div class="m5-drawer-field">
+            <label for="m5SentaderaCmRidge">● Sentadera punto rojo ↓ (cm)</label>
+            <input id="m5SentaderaCmRidge" type="number" step="0.5" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5AltTabiqueRidge2">● Alto tabique apoyo (cm)</label>
+            <input id="m5AltTabiqueRidge2" type="number" step="1" min="0" inputmode="decimal" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú desplegable de HORMIGÓN M3 -->
+      <div id="m5ConcDrawer" class="m5-drawer" style="display:none;" aria-label="Opciones de losa y hormigón">
+        <div class="m5-drawer-label">● Grosor losa / radier</div>
+        <div class="m5-stud-steps">
+          <button type="button" class="m5-step-chip" data-m5-grosor="8">8 cm</button>
+          <button type="button" class="m5-step-chip active" data-m5-grosor="10">10 cm</button>
+          <button type="button" class="m5-step-chip" data-m5-grosor="12">12 cm</button>
+          <button type="button" class="m5-step-chip" data-m5-grosor="15">15 cm</button>
+        </div>
+        <div class="m5-drawer-label" style="margin-top:8px;">● Largo y ancho</div>
+        <div class="m5-drawer-grid-3">
+          <div class="m5-drawer-field">
+            <label for="m5ConcLargo">● Largo losa (m)</label>
+            <input id="m5ConcLargo" type="number" step="0.1" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5ConcAncho">● Ancho losa (m)</label>
+            <input id="m5ConcAncho" type="number" step="0.1" min="0" inputmode="decimal" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5ConcGrosor">● Grosor (cm)</label>
+            <input id="m5ConcGrosor" type="number" step="0.5" min="0" inputmode="decimal" value="10" />
+          </div>
+        </div>
+        <div class="m5-drawer-grid" style="margin-top:6px;">
+          <div class="m5-drawer-field">
+            <label for="m5CapCarretilla">● Carretilla (L)</label>
+            <input id="m5CapCarretilla" type="number" step="1" min="0" inputmode="numeric" value="0" />
+          </div>
+          <div class="m5-drawer-field">
+            <label for="m5ConcMerma">● Merma (%)</label>
+            <input id="m5ConcMerma" type="number" step="1" min="0" max="50" inputmode="decimal" value="10" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m5-group-label">MEDIDA Y GEOMETRIA</div>
+    <div class="m5-grid-4">
+      <button type="button" class="m5-geo-btn" data-m5-geo="subida">Subida</button>
+      <button type="button" class="m5-geo-btn" data-m5-geo="corrida">Corrida</button>
+      <button type="button" class="m5-geo-btn" data-m5-geo="diag">Diag.</button>
+      <button type="button" class="m5-geo-btn" data-m5-geo="pend">Pend. %</button>
+      <button type="button" class="m5-geo-btn teal" data-m5-geo="345">3-4-5</button>
+      <button type="button" class="m5-geo-btn teal" data-m5-geo="escalera">Escalera</button>
+      <button type="button" class="m5-geo-btn teal" data-m5-geo="tabique">Tabique</button>
+      <button type="button" class="m5-geo-btn teal" data-m5-geo="hormigon">Hormigon m3</button>
+      <button type="button" class="m5-geo-btn teal" data-m5-geo="ridge">Viga central</button>
+      <button type="button" class="m5-geo-btn" data-m5-geo="sentadera">Sentadera</button>
+      <button type="button" class="m5-geo-btn teal" data-m5-geo="rafter">Rafter</button>
+    </div>
+
+    <div class="m5-group-label">UNIDADES</div>
+    <div class="m5-grid-5">
+      <button type="button" class="m5-unit-btn" data-m5-unit="m">m</button>
+      <button type="button" class="m5-unit-btn active" data-m5-unit="cm">cm</button>
+      <button type="button" class="m5-unit-btn" data-m5-unit="mm">mm</button>
+      <button type="button" class="m5-unit-btn" data-m5-unit="ft">Pies</button>
+      <button type="button" class="m5-unit-btn" data-m5-unit="in">Pulg</button>
+    </div>
+
+    <div class="m5-group-label">LIMPIEZA Y MEMORIA</div>
+    <div class="m5-grid-4">
+      <button type="button" class="m5-mem-btn danger" data-m5-key="AC">AC</button>
+      <button type="button" class="m5-mem-btn danger" data-m5-key="CE">CE</button>
+      <button type="button" class="m5-mem-btn danger" data-m5-key="BACK">Borrar</button>
+      <button type="button" class="m5-mem-btn" data-m5-key="M+">M+</button>
+    </div>
+
+    <div class="m5-grid-4" style="margin-top:7px;">
+      <button type="button" class="m5-num-btn" data-m5-key="7">7</button>
+      <button type="button" class="m5-num-btn" data-m5-key="8">8</button>
+      <button type="button" class="m5-num-btn" data-m5-key="9">9</button>
+      <button type="button" class="m5-num-btn op" data-m5-key="/">/</button>
+
+      <button type="button" class="m5-num-btn" data-m5-key="4">4</button>
+      <button type="button" class="m5-num-btn" data-m5-key="5">5</button>
+      <button type="button" class="m5-num-btn" data-m5-key="6">6</button>
+      <button type="button" class="m5-num-btn op" data-m5-key="*">×</button>
+
+      <button type="button" class="m5-num-btn" data-m5-key="1">1</button>
+      <button type="button" class="m5-num-btn" data-m5-key="2">2</button>
+      <button type="button" class="m5-num-btn" data-m5-key="3">3</button>
+      <button type="button" class="m5-num-btn op" data-m5-key="-">-</button>
+
+      <button type="button" class="m5-num-btn" data-m5-key="0">0</button>
+      <button type="button" class="m5-num-btn" data-m5-key=".">.</button>
+      <button type="button" class="m5-num-btn eq" data-m5-key="=">=</button>
+      <button type="button" class="m5-num-btn op" data-m5-key="+">+</button>
+    </div>
+  </main>
+
+  <div id="m5Toast" class="m5-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const UNIT_TO_CM = {
+        m: 100,
+        cm: 1,
+        mm: 0.1,
+        ft: 30.48,
+        in: 2.54,
+      };
+
+      const DEFAULT_SCHEME_TITLE = "Esquema de vertiente (viga central, tabique, run, diagonal y alero)";
+
+      const state = {
+        expr: "",
+        freshEntry: false,
+        memory: 0,
+        unit: "cm",
+        readLoud: true,
+        subidaCm: 0,
+        stairAltCm: 0,
+        corridaCm: 0,
+        studLengthCm: 0,
+        studStepCm: 60,
+        concGrosorCm: 10,
+        ridgeWallHeightCm: 0,
+        ridgeIncludeWall: false,
+        lastMode: "ESTANDAR",
+        activeGeoBtn: "",
+        schemeMode: "none",
+        schemeData: {
+          title: DEFAULT_SCHEME_TITLE,
+          ridgeLabel: "Viga central",
+          largoMuroCm: 0,
+          altMuroCm: 0,
+          corteMontanteCm: 0,
+          piesCount: 0,
+          pasoCm: 60,
+          pasoLabel: "60 cm",
+          tabCm: 0,
+          stairPelds: 0,
+          stairAltCm: 0,
+          stairChCm: 0,
+          stairHuellaCm: 0,
+          stairRecorridoCm: 0,
+          stairAnguloDeg: 0,
+          concLargoM: 0,
+          concAnchoM: 0,
+          concM3: 0,
+          concLitros: 0,
+          concSacos25: 0,
+          concRipioM3: 0,
+          concCarrMezcla: 0,
+          concCarrRipio: 0,
+          concGrosorCm: 10,
+          concCapL: 0,
+        },
+      };
+
+      let toastTimer = null;
+      let deferredInstallPrompt = null;
+      let recognition = null;
+      let isListening = false;
+
+      function showToast(msg) {
+        const el = document.getElementById("m5Toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function setOfflinePill(text, ok) {
+        const pill = document.getElementById("m5PillOffline");
+        if (!pill) return;
+        pill.textContent = text;
+        pill.classList.toggle("is-ok", Boolean(ok));
+      }
+
+      function setupPwa() {
+        try {
+          const manifestData = {
+            name: "Construction 6",
+            short_name: "Construction 6",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#090c10",
+            theme_color: "#161b22",
+            icons: [
+              {
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23161b22'/%3E%3Ctext x='96' y='118' font-size='78' font-weight='900' fill='%23f59e0b' text-anchor='middle' font-family='sans-serif'%3EM5%3C/text%3E%3C/svg%3E",
+                sizes: "192x192",
+                type: "image/svg+xml",
+              },
+            ],
+          };
+          const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(blob);
+          const link = document.createElement("link");
+          link.rel = "manifest";
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (_e) {}
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const btn = document.getElementById("m5InstallBtn");
+          if (btn) btn.textContent = "Instalar App";
+        });
+
+        window.addEventListener("appinstalled", () => {
+          deferredInstallPrompt = null;
+          showToast("Construction 6 instalada en tu equipo");
+        });
+
+        const canUseSw = "serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+        if (!canUseSw) {
+          setOfflinePill(window.location.protocol === "file:" ? "ARCHIVO LOCAL (USA HTTPS PARA INSTALAR)" : "MODO WEB", false);
+          return;
+        }
+
+        setOfflinePill("CACHÉ ACTIVA", true);
+        try {
+          const swCode = `
+            const CACHE_NAME = 'm5-obra-v39';
+            self.addEventListener('install', (e) => {
+              e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./'])));
+              self.skipWaiting();
+            });
+            self.addEventListener('fetch', (e) => {
+              e.respondWith(
+                caches.match(e.request).then((res) => res || fetch(e.request).then((net) => {
+                  const copy = net.clone();
+                  caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+                  return net;
+                }).catch(() => caches.match('./')))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {
+            setOfflinePill("MODO WEB", false);
+          });
+        } catch (_e) {
+          setOfflinePill("MODO WEB", false);
+        }
+      }
+
+      function speak(text) {
+        if (!state.readLoud) return;
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "es-ES";
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_e) {}
+      }
+
+      function toCm(val) {
+        return val * (UNIT_TO_CM[state.unit] || 1);
+      }
+
+      function fromCm(valCm) {
+        return valCm / (UNIT_TO_CM[state.unit] || 1);
+      }
+
+      function formatCleanNum(val) {
+        if (!Number.isFinite(val)) return "0";
+        const rounded = Math.round(val * 100) / 100;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, "");
+      }
+
+      function formatMtsYCm(valCm) {
+        const safe = Number.isFinite(valCm) ? Math.max(0, valCm) : 0;
+        const metrosEnteros = Math.floor(safe / 100);
+        const cmRestantes = Number((safe - metrosEnteros * 100).toFixed(1));
+        const cmTexto = Number.isInteger(cmRestantes) ? String(Math.round(cmRestantes)) : cmRestantes.toFixed(1);
+
+        if (metrosEnteros > 0 && cmRestantes > 0) {
+          return `${metrosEnteros}m${cmTexto}cm`;
+        }
+        if (metrosEnteros > 0) {
+          return `${metrosEnteros}m`;
+        }
+        return `${cmTexto}cm`;
+      }
+
+      function formatMedidaCorta(valCm) {
+        const safe = Number.isFinite(valCm) ? Math.max(0, valCm) : 0;
+        if (state.unit === "m") {
+          return `${fromCm(safe).toFixed(2)} m (${formatMtsYCm(safe)})`;
+        }
+        if (state.unit === "mm") {
+          return `${Math.round(fromCm(safe))} mm (${safe.toFixed(1)} cm)`;
+        }
+        if (state.unit === "ft" || state.unit === "in") {
+          return `${fromCm(safe).toFixed(2)} ${state.unit} (${safe.toFixed(1)} cm)`;
+        }
+        return `${safe.toFixed(1)} cm`;
+      }
+
+      function formatPasoLabel(pasoCm) {
+        if (Math.abs(pasoCm - 40.64) < 0.05) {
+          return '16" (40.64 cm)';
+        }
+        return `${Number(pasoCm.toFixed(2))} cm`;
+      }
+
+      function parseInputNum(id, fallback) {
+        const el = document.getElementById(id);
+        if (!el) return fallback;
+        const rawStr = String(el.value || "").trim();
+        if (!rawStr) return fallback;
+        const n = parseFloat(rawStr.replace(",", "."));
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function syncSentaderaInputs(sourceId) {
+        const a = document.getElementById("m5SentaderaCm");
+        const b = document.getElementById("m5SentaderaCmRidge");
+        if (sourceId === "m5SentaderaCm" && a && b) b.value = a.value;
+        if (sourceId === "m5SentaderaCmRidge" && a && b) a.value = b.value;
+      }
+
+      function syncAltTabiqueInputs(sourceId) {
+        const a = document.getElementById("m5AltTabiqueRidge");
+        const b = document.getElementById("m5AltTabiqueRidge2");
+        if (sourceId === "m5AltTabiqueRidge" && a && b) b.value = a.value;
+        if (sourceId === "m5AltTabiqueRidge2" && a && b) a.value = b.value;
+      }
+
+      function getRoofGeometryCm() {
+        const pitchVal = Math.max(0, parseInputNum("m5CaidaPitch", 0));
+        const aleroHorizCm = Math.max(0, parseInputNum("m5AleroCm", 0));
+        const seatHorizCm = Math.max(0, parseInputNum("m5SentaderaCm", parseInputNum("m5SentaderaCmRidge", 0)));
+        const vigaCm = Math.max(0, parseInputNum("m5GrosorViga", 0));
+        const tabiqueCm = Math.max(0, parseInputNum("m5GrosorTabique", 0));
+
+        const slopeRatio = pitchVal / 12;
+        const factor = Math.sqrt(1 + slopeRatio * slopeRatio);
+        const angleDeg = (Math.atan(slopeRatio) * 180) / Math.PI;
+
+        const runCm = Math.max(0, state.corridaCm || 0);
+        const riseCm = state.subidaCm > 0 ? state.subidaCm : runCm * slopeRatio;
+        const diagPrincipalCm = Math.sqrt(runCm * runCm + riseCm * riseCm);
+        const diagAleroCm = aleroHorizCm * factor;
+
+        const halfRidgeCm = vigaCm / 2;
+        const descHalfRidgeDiagCm = halfRidgeCm * factor;
+        const descVigaDiagCm = vigaCm * factor;
+
+        const diagConHalfRidgeCm = Math.max(0, diagPrincipalCm - descHalfRidgeDiagCm);
+        const diagConVigaCm = Math.max(0, diagPrincipalCm - descVigaDiagCm);
+        const totalVigaCm = diagConHalfRidgeCm + diagAleroCm;
+        const totalHalfRidgeCm = diagConHalfRidgeCm + diagAleroCm;
+        const diagTotalConAleroCm = diagPrincipalCm + diagAleroCm;
+
+        const pieDerechoCm = Math.max(0, riseCm - vigaCm);
+
+        const wallHeightCm = Math.max(0, parseInputNum("m5AltTabiqueRidge", parseInputNum("m5AltTabiqueRidge2", state.ridgeWallHeightCm || 0)));
+        const largoMontanteCm = Math.max(0, wallHeightCm - 2 * tabiqueCm);
+        const alturaTotalCumbreraCm = wallHeightCm + pieDerechoCm;
+
+        const seatPlomoCm = seatHorizCm * slopeRatio;
+        const seatDiagCm = seatHorizCm * factor;
+
+        const desdeAleroInicioCm = diagAleroCm;
+        const desdeAleroFinCm = diagAleroCm + seatDiagCm;
+        const desdeCumbreraCm = Math.max(0, diagConHalfRidgeCm - seatDiagCm);
+
+        return {
+          pitchVal,
+          aleroHorizCm,
+          seatHorizCm,
+          seatPlomoCm,
+          seatDiagCm,
+          vigaCm,
+          halfRidgeCm,
+          tabiqueCm,
+          slopeRatio,
+          factor,
+          angleDeg,
+          runCm,
+          riseCm,
+          diagPrincipalCm,
+          descHalfRidgeDiagCm,
+          descVigaDiagCm,
+          diagConHalfRidgeCm,
+          diagConVigaCm,
+          diagAleroCm,
+          totalVigaCm,
+          totalHalfRidgeCm,
+          diagTotalConAleroCm,
+          pieDerechoCm,
+          wallHeightCm,
+          largoMontanteCm,
+          alturaTotalCumbreraCm,
+          desdeAleroInicioCm,
+          desdeAleroFinCm,
+          desdeCumbreraCm,
+        };
+      }
+
+      function calcStairData(altCm, recorridoDisponibleCm) {
+        const safeAlt = Number.isFinite(altCm) && altCm > 0 ? Math.min(1000, Math.max(1, altCm)) : 0;
+        const huellaCm = Math.max(0, parseInputNum("m5HuellaCm", 0));
+        let chIdealCm = Math.max(0, parseInputNum("m5ContrahuellaCm", 0));
+        let chAuto = false;
+
+        if (safeAlt > 0 && chIdealCm <= 0) {
+          const peldsAuto = Math.max(1, Math.round(safeAlt / 18));
+          chIdealCm = safeAlt / peldsAuto;
+          chAuto = true;
+        }
+
+        if (safeAlt <= 0 || chIdealCm <= 0) {
+          return {
+            altCm: safeAlt,
+            pelds: 0,
+            chRealCm: 0,
+            chAuto: false,
+            huellaCm,
+            huellasCount: 0,
+            recorridoCm: 0,
+            anguloDeg: 0,
+            largoLimonCm: 0,
+            limonesSugeridos: 0,
+            comodidad: "Sin datos",
+            ajusteTexto: "",
+          };
+        }
+
+        const pelds = Math.max(1, Math.round(safeAlt / chIdealCm));
+        const chRealCm = safeAlt / pelds;
+        const huellasCount = Math.max(1, pelds - 1);
+        const recorridoCm = huellasCount * huellaCm;
+
+        const anguloDeg = recorridoCm > 0 ? (Math.atan(safeAlt / recorridoCm) * 180) / Math.PI : 0;
+        const largoLimonCm = Math.sqrt(safeAlt * safeAlt + recorridoCm * recorridoCm);
+        const limonesSugeridos = 3;
+
+        const blondel = 2 * chRealCm + huellaCm;
+        let comodidad = "Cómodo";
+        if (chRealCm > 19.5 || blondel > 66) {
+          comodidad = "Algo empinado";
+        } else if (chRealCm < 16.5 || blondel < 58) {
+          comodidad = "Suave";
+        }
+
+        let ajusteTexto = "";
+        if (recorridoDisponibleCm && recorridoDisponibleCm > 0 && recorridoCm > 0) {
+          const difCm = recorridoCm - recorridoDisponibleCm;
+          if (difCm > 0.5) {
+            const huellaSugeridaCm = recorridoDisponibleCm / huellasCount;
+            ajusteTexto = `\n⚠️ Se pasa por ${formatMedidaCorta(difCm)} del largo disponible (${formatMedidaCorta(recorridoDisponibleCm)}). Con huella de ${huellaSugeridaCm.toFixed(1)} cm cabe justo.`;
+          } else {
+            const sobraCm = Math.abs(difCm);
+            ajusteTexto = `\n✅ Cabe bien en el recorrido disponible (sobran ${formatMedidaCorta(sobraCm)}).`;
+          }
+        }
+
+        return {
+          altCm: safeAlt,
+          pelds,
+          chRealCm,
+          chAuto,
+          huellaCm,
+          huellasCount,
+          recorridoCm,
+          anguloDeg,
+          largoLimonCm,
+          limonesSugeridos,
+          comodidad,
+          ajusteTexto,
+        };
+      }
+
+      function calcConcreteData(m3Input, largoM, anchoM, grosorCm, capLitros, mermaPct) {
+        const safeGrosor = Math.max(0, grosorCm || 0);
+        const safeLargoM = Math.max(0, largoM || 0);
+        const safeAnchoM = Math.max(0, anchoM || 0);
+        const safeMerma = Math.max(0, Number.isFinite(mermaPct) ? mermaPct : 10);
+        const factorMerma = 1 + safeMerma / 100;
+        const areaM2 = safeLargoM * safeAnchoM;
+        const m3Base = areaM2 > 0 && safeGrosor > 0 ? areaM2 * (safeGrosor / 100) : Math.max(0, m3Input || 0);
+        const m3 = Number((m3Base * factorMerma).toFixed(2));
+        const litros = m3 * 1000;
+        // Dosificación referencial para radier de vivienda (~225 kg/m³ -> ~9 sacos de 25 kg por m³)
+        const sacos25 = m3 > 0 ? Math.ceil(m3 * 9) : 0;
+        const arenaM3 = Number((m3 * 0.45).toFixed(2));
+        const ripioM3 = Number((m3 * 0.65).toFixed(2));
+        const capEffectiveL = capLitros > 0 ? capLitros : 60;
+        const carrMezcla = m3 > 0 ? Math.ceil(litros / capEffectiveL) : 0;
+        const carrArena = arenaM3 > 0 ? Math.ceil((arenaM3 * 1000) / capEffectiveL) : 0;
+        const carrRipio = ripioM3 > 0 ? Math.ceil((ripioM3 * 1000) / capEffectiveL) : 0;
+
+        return {
+          largoM: safeLargoM,
+          anchoM: safeAnchoM,
+          areaM2,
+          grosorCm: safeGrosor,
+          mermaPct: safeMerma,
+          m3Base,
+          m3,
+          litros,
+          sacos25,
+          arenaM3,
+          ripioM3,
+          carrMezcla,
+          carrArena,
+          carrRipio,
+          capLitros: capEffectiveL,
+          hasCustomCap: capLitros > 0,
+        };
+      }
+
+      function evalExpr(raw) {
+        try {
+          const clean = String(raw || "")
+            .replace(/×/g, "*")
+            .replace(/÷/g, "/")
+            .replace(/,/g, ".")
+            .replace(/[^0-9+\-*/(). ]/g, "");
+          if (!clean.trim()) return 0;
+          const fn = new Function(`"use strict"; return (${clean});`);
+          const res = fn();
+          return Number.isFinite(res) ? res : 0;
+        } catch (_e) {
+          return 0;
+        }
+      }
+
+      function currentInputNumber() {
+        if (!state.expr.trim()) return null;
+        return evalExpr(state.expr);
+      }
+
+      function renderDrawers() {
+        const rafterDrawer = document.getElementById("m5RafterDrawer");
+        const studDrawer = document.getElementById("m5StudDrawer");
+        const stairDrawer = document.getElementById("m5StairDrawer");
+        const ridgeDrawer = document.getElementById("m5RidgeDrawer");
+        const concDrawer = document.getElementById("m5ConcDrawer");
+
+        if (rafterDrawer) rafterDrawer.style.display = state.schemeMode === "rafter" ? "block" : "none";
+        if (studDrawer) studDrawer.style.display = state.schemeMode === "stud" ? "block" : "none";
+        if (stairDrawer) stairDrawer.style.display = state.schemeMode === "stair" ? "block" : "none";
+        if (ridgeDrawer) ridgeDrawer.style.display = state.schemeMode === "ridge" ? "block" : "none";
+        if (concDrawer) concDrawer.style.display = state.schemeMode === "concrete" ? "block" : "none";
+
+        if (studDrawer) {
+          studDrawer.querySelectorAll("[data-m5-step]").forEach((btn) => {
+            const stepVal = parseFloat(btn.getAttribute("data-m5-step") || "60");
+            btn.classList.toggle("active", Math.abs(state.studStepCm - stepVal) < 0.05);
+          });
+        }
+        if (concDrawer) {
+          concDrawer.querySelectorAll("[data-m5-grosor]").forEach((btn) => {
+            const gVal = parseFloat(btn.getAttribute("data-m5-grosor") || "10");
+            btn.classList.toggle("active", Math.abs(state.concGrosorCm - gVal) < 0.05);
+          });
+        }
+      }
+
+      function renderScheme() {
+        const schemeBox = document.querySelector(".m5-scheme-box");
+        if (schemeBox) {
+          schemeBox.style.display = state.schemeMode === "none" ? "none" : "";
+        }
+        renderDrawers();
+        if (state.schemeMode === "none") {
+          return;
+        }
+
+        const subidaGroup = document.getElementById("m5SvgSubidaGroup");
+        const corridaGroup = document.getElementById("m5SvgCorridaGroup");
+        const diagGroup = document.getElementById("m5SvgDiagGroup");
+        const pendGroup = document.getElementById("m5SvgPendGroup");
+        const rafterGroup = document.getElementById("m5SvgRafterGroup");
+        const ridgeGroup = document.getElementById("m5SvgRidgeGroup");
+        const studGroup = document.getElementById("m5SvgStudGroup");
+        const stairGroup = document.getElementById("m5SvgStairGroup");
+        const concreteGroup = document.getElementById("m5SvgConcreteGroup");
+        const titleEl = document.getElementById("m5SchemeTitle");
+        const factorEl = document.getElementById("m5SchemeFactor");
+
+        const g = getRoofGeometryCm();
+        if (factorEl) {
+          factorEl.textContent = `Factor: ${g.factor.toFixed(4)}`;
+        }
+
+        [subidaGroup, corridaGroup, diagGroup, pendGroup, rafterGroup, ridgeGroup, studGroup, stairGroup, concreteGroup].forEach((grp) => {
+          if (grp) grp.style.display = "none";
+        });
+
+        if (state.schemeMode === "subida") {
+          if (subidaGroup) subidaGroup.style.display = "";
+          if (titleEl) titleEl.textContent = "Esquema de Subida vertical (Rise y pie derecho)";
+          const mainTxt = document.getElementById("m5SvgSubMainTxt");
+          const postTxt = document.getElementById("m5SvgSubPostTxt");
+          const runTxt = document.getElementById("m5SvgSubRunTxt");
+          if (mainTxt) mainTxt.textContent = `● Subida: ${formatMedidaCorta(g.riseCm)}`;
+          if (postTxt) postTxt.textContent = `● Pie der.: ${formatMedidaCorta(g.pieDerechoCm)}`;
+          if (runTxt) runTxt.textContent = `Corrida: ${formatMedidaCorta(g.runCm)} · Diag.: ${formatMedidaCorta(g.diagPrincipalCm)}`;
+          return;
+        }
+
+        if (state.schemeMode === "corrida") {
+          if (corridaGroup) corridaGroup.style.display = "";
+          if (titleEl) titleEl.textContent = "Esquema de Corrida horizontal (Run y alero)";
+          const mainTxt = document.getElementById("m5SvgCorMainTxt");
+          const aleroTxt = document.getElementById("m5SvgCorAleroTxt");
+          const infoTxt = document.getElementById("m5SvgCorInfoTxt");
+          if (mainTxt) mainTxt.textContent = `● Corrida: ${formatMedidaCorta(g.runCm)}`;
+          if (aleroTxt) aleroTxt.textContent = `● Alero: +${g.aleroHorizCm} cm`;
+          if (infoTxt) infoTxt.textContent = `Subida: ${formatMedidaCorta(g.riseCm)} · Diag. pura: ${formatMedidaCorta(g.diagPrincipalCm)}`;
+          return;
+        }
+
+        if (state.schemeMode === "diag") {
+          if (diagGroup) diagGroup.style.display = "";
+          if (titleEl) titleEl.textContent = "Esquema de Diagonal y largo neto de cabio";
+          const pureTxt = document.getElementById("m5SvgDiagPureTxt");
+          const netTxt = document.getElementById("m5SvgDiagNetTxt");
+          const totTxt = document.getElementById("m5SvgDiagTotalTxt");
+          if (pureTxt) pureTxt.textContent = `● Diag. pura: ${formatMedidaCorta(g.diagPrincipalCm)}`;
+          if (netTxt) netTxt.textContent = `● Cabio neto: ${formatMedidaCorta(g.diagConHalfRidgeCm)}`;
+          if (totTxt) totTxt.textContent = `● Total c/ alero: ${formatMedidaCorta(g.totalHalfRidgeCm)} · Factor: ${g.factor.toFixed(4)}`;
+          return;
+        }
+
+        if (state.schemeMode === "pend") {
+          if (pendGroup) pendGroup.style.display = "";
+          if (titleEl) titleEl.textContent = "Esquema de Pendiente % y ángulo de inclinación";
+          const pct = g.runCm > 0 && state.subidaCm > 0 ? (state.subidaCm / g.runCm) * 100 : g.slopeRatio * 100;
+          const angle = g.runCm > 0 && state.subidaCm > 0 ? (Math.atan(state.subidaCm / g.runCm) * 180) / Math.PI : g.angleDeg;
+          const pctTxt = document.getElementById("m5SvgPendPctTxt");
+          const angTxt = document.getElementById("m5SvgPendAngTxt");
+          const pitTxt = document.getElementById("m5SvgPendPitchTxt");
+          if (pctTxt) pctTxt.textContent = `● Pendiente: ${pct.toFixed(1)}%`;
+          if (angTxt) angTxt.textContent = `● Ángulo: ${angle.toFixed(1)}°`;
+          if (pitTxt) pitTxt.textContent = `Caída: ${g.pitchVal}" en 12 · Factor: ${g.factor.toFixed(4)}`;
+          return;
+        }
+
+        if (state.schemeMode === "rafter") {
+          if (rafterGroup) rafterGroup.style.display = "";
+          if (titleEl) titleEl.textContent = "Rafter · Corte en punta, grados, largo y huincha de sentadera";
+
+          const degInput = Math.max(0, Math.min(85, parseInputNum("m5RafterGrados", g.angleDeg)));
+          const largoRafterCm = Math.max(0, parseInputNum("m5RafterLargoCm", g.diagTotalConAleroCm > 0 ? g.diagTotalConAleroCm : g.diagPrincipalCm));
+          const seatCm = g.seatHorizCm;
+
+          const pivotEl = document.getElementById("m5SvgRafPivot");
+          if (pivotEl) {
+            pivotEl.setAttribute("transform", `rotate(${(-degInput).toFixed(1)} 296 142)`);
+          }
+
+          const visualLen = largoRafterCm > 0 ? Math.max(240, Math.min(420, 240 + (largoRafterCm / 600) * 180)) : 380;
+          const startX = 296 - visualLen * 0.48;
+          const endX = startX + visualLen;
+          const topY = 128;
+          const botY = 156;
+          const beamH = botY - topY;
+          const rad = (degInput * Math.PI) / 180;
+          // Desplazamiento real hacia la izquierda al bajar en la punta
+          const cutDx = Math.tan(rad) * beamH;
+
+          const polyEl = document.getElementById("m5SvgRafBeamPoly");
+          const tipCutEl = document.getElementById("m5SvgRafTipCutLine");
+          const tailCutEl = document.getElementById("m5SvgRafTailCutLine");
+          const notchEl = document.getElementById("m5SvgRafSeatNotch");
+          const tapeLineEl = document.getElementById("m5SvgRafTapeLine");
+          const tapeStartEl = document.getElementById("m5SvgRafTapeStart");
+          const tapeEndEl = document.getElementById("m5SvgRafTapeEnd");
+          const seatDotEl = document.getElementById("m5SvgRafSeatDot");
+
+          const x0 = startX.toFixed(1);
+          const x1 = endX.toFixed(1);
+          const x0Cut = (startX - cutDx).toFixed(1);
+          const x1Cut = (endX - cutDx).toFixed(1);
+
+          if (polyEl) {
+            polyEl.setAttribute("points", `${x0},${topY} ${x1},${topY} ${x1Cut},${botY} ${x0Cut},${botY}`);
+          }
+          if (tipCutEl) {
+            tipCutEl.setAttribute("x1", x1);
+            tipCutEl.setAttribute("y1", String(topY));
+            tipCutEl.setAttribute("x2", x1Cut);
+            tipCutEl.setAttribute("y2", String(botY));
+          }
+          if (tailCutEl) {
+            tailCutEl.setAttribute("x1", x0);
+            tailCutEl.setAttribute("y1", String(topY));
+            tailCutEl.setAttribute("x2", x0Cut);
+            tailCutEl.setAttribute("y2", String(botY));
+          }
+
+          // Posición de huincha y muesca: cálculo geométrico usando alero, subida/corrida o grados ingresados
+          const radRaf = (degInput * Math.PI) / 180;
+          const factorRaf = degInput > 0 ? Math.sqrt(1 + Math.pow(Math.tan(radRaf), 2)) : g.factor;
+          const aleroDiagRafCm = g.aleroHorizCm * factorRaf;
+          const sentaderaDiagRafCm = seatCm * factorRaf;
+          let huinchaDesdeColaCm = 0;
+          if (largoRafterCm > 0) {
+            if (g.runCm > 0) {
+              huinchaDesdeColaCm = Math.min(largoRafterCm, Math.max(0, aleroDiagRafCm + g.runCm * factorRaf));
+            } else if (aleroDiagRafCm > 0) {
+              huinchaDesdeColaCm = Math.min(largoRafterCm, Math.max(0, aleroDiagRafCm + sentaderaDiagRafCm));
+            } else {
+              huinchaDesdeColaCm = Math.min(largoRafterCm, Math.max(0, largoRafterCm * 0.48));
+            }
+          }
+          const ratio = largoRafterCm > 0 ? Math.min(0.9, Math.max(0.1, huinchaDesdeColaCm / largoRafterCm)) : 0.48;
+          const seatX = startX + visualLen * ratio;
+          const seatW = 24;
+          const seatDepth = Math.min(14, Math.max(5, seatCm * 1.4));
+          const notchTopY = botY - seatDepth;
+
+          if (notchEl) {
+            notchEl.setAttribute(
+              "points",
+              `${seatX.toFixed(1)},${botY} ${seatX.toFixed(1)},${notchTopY.toFixed(1)} ${(seatX + seatW).toFixed(1)},${notchTopY.toFixed(1)} ${(seatX + seatW).toFixed(1)},${botY}`
+            );
+          }
+          if (seatDotEl) {
+            seatDotEl.setAttribute("cx", seatX.toFixed(1));
+            seatDotEl.setAttribute("cy", notchTopY.toFixed(1));
+          }
+
+          if (tapeLineEl) {
+            tapeLineEl.setAttribute("x1", x0Cut);
+            tapeLineEl.setAttribute("y1", "168");
+            tapeLineEl.setAttribute("x2", seatX.toFixed(1));
+            tapeLineEl.setAttribute("y2", "168");
+          }
+          if (tapeStartEl) {
+            tapeStartEl.setAttribute("x1", x0Cut);
+            tapeStartEl.setAttribute("x2", x0Cut);
+          }
+          if (tapeEndEl) {
+            tapeEndEl.setAttribute("x1", seatX.toFixed(1));
+            tapeEndEl.setAttribute("x2", seatX.toFixed(1));
+          }
+
+          const angTxt = document.getElementById("m5SvgRafAngleTxt");
+          const seatTxt = document.getElementById("m5SvgRafSeatTxt");
+          const tapeTxt = document.getElementById("m5SvgRafTapeTxt");
+          const lenTxt = document.getElementById("m5SvgRafLenTxt");
+          const botTxt = document.getElementById("m5SvgRafBottomTxt");
+
+          if (angTxt) angTxt.textContent = `● Corte punta: ${degInput.toFixed(1)}°`;
+          if (seatTxt) seatTxt.textContent = `● Sentadera: ${seatCm} cm (punto rojo ↓)`;
+          if (tapeTxt) tapeTxt.textContent = `● Huincha sentadera: ${huinchaDesdeColaCm.toFixed(1)} cm desde cola`;
+          if (lenTxt) lenTxt.textContent = `● Largo: ${largoRafterCm.toFixed(1)} cm`;
+          if (botTxt) botTxt.textContent = `Pitch: ${g.pitchVal.toFixed(2)}" en 12 · Factor: ${g.factor.toFixed(4)}`;
+          return;
+        }
+
+        if (state.schemeMode === "concrete") {
+          if (concreteGroup) concreteGroup.style.display = "";
+          const d = state.schemeData;
+          if (titleEl) titleEl.textContent = d.title;
+          const volTxt = document.getElementById("m5SvgConcVolTxt");
+          const litrosTxt = document.getElementById("m5SvgConcLitrosTxt");
+          const carrTxt = document.getElementById("m5SvgConcCarrTxt");
+          const ripioCarrTxt = document.getElementById("m5SvgConcRipioCarrTxt");
+          const capTxt = document.getElementById("m5SvgConcCapTxt");
+
+          if (volTxt) volTxt.textContent = `● Largo: ${(d.concLargoM || 0).toFixed(2)} m · ● Ancho: ${(d.concAnchoM || 0).toFixed(2)} m`;
+          if (litrosTxt) litrosTxt.textContent = `● Vol: ${(d.concM3 || 0).toFixed(2)} m³ · Sacos: ${d.concSacos25 || 0} · Arena: ${(d.concArenaM3 || 0).toFixed(2)} · Ripio: ${(d.concRipioM3 || 0).toFixed(2)}`;
+          if (carrTxt) carrTxt.textContent = `● Carr. mezcla: ~${d.concCarrMezcla || 0}`;
+          if (ripioCarrTxt) ripioCarrTxt.textContent = `● Arena: ~${d.concCarrArena || 0} · Ripio: ~${d.concCarrRipio || 0} carr`;
+          if (capTxt) capTxt.textContent = `● Grosor: ${d.concGrosorCm || 0} cm · Merma +${d.concMermaPct || 0}%`;
+          return;
+        }
+
+        if (state.schemeMode === "ridge") {
+          if (ridgeGroup) ridgeGroup.style.display = "";
+          if (titleEl) titleEl.textContent = state.schemeData.title || "Corte transversal Viga central, pie derecho central, cabios y sentadera";
+
+          const topTxt = document.getElementById("m5SvgRidgeTopTxt");
+          const wallTopTxt = document.getElementById("m5SvgRidgeWallTopTxt");
+          const cutTxt = document.getElementById("m5SvgRidgeCutTxt");
+          const plumbTxt = document.getElementById("m5SvgRidgePlumbTxt");
+          const postTxt = document.getElementById("m5SvgRidgePostTxt");
+          const seatTxt = document.getElementById("m5SvgRidgeSeatTxt");
+          const aleroTxt = document.getElementById("m5SvgRidgeAleroTxt");
+          const runTxt = document.getElementById("m5SvgRidgeRunTxt");
+          const totalTxt = document.getElementById("m5SvgRidgeTotalTxt");
+          const tabLeftTxt = document.getElementById("m5SvgRidgeTabLeftTxt");
+          const tabRightTxt = document.getElementById("m5SvgRidgeTabRightTxt");
+
+          if (topTxt) topTxt.textContent = `● Grosor viga central: ${g.vigaCm.toFixed(1)} cm · Desc. ½ viga: -${g.descHalfRidgeDiagCm.toFixed(2)} cm`;
+          if (wallTopTxt) {
+            if (state.ridgeIncludeWall) {
+              wallTopTxt.style.display = "";
+              wallTopTxt.textContent = `● Suelo a viga central: ${formatMedidaCorta(g.alturaTotalCumbreraCm)} · Montante: ${formatMedidaCorta(g.largoMontanteCm)}`;
+            } else {
+              wallTopTxt.style.display = "none";
+            }
+          }
+          if (cutTxt) cutTxt.textContent = `● Cabio neto: ${formatMedidaCorta(g.diagConHalfRidgeCm)}`;
+          if (plumbTxt) plumbTxt.textContent = `Corte plomo: ${g.angleDeg.toFixed(1)}°`;
+          if (postTxt) postTxt.textContent = `● Pie derecho: ${formatMedidaCorta(g.pieDerechoCm)}`;
+          if (seatTxt) seatTxt.textContent = `● Sentadera ${g.seatHorizCm} cm (punto rojo ↓)`;
+          if (aleroTxt) aleroTxt.textContent = `● Alero +${g.aleroHorizCm} cm`;
+          if (runTxt) runTxt.textContent = `● Run neto: ${formatMedidaCorta(Math.max(0, g.runCm - g.halfRidgeCm))}`;
+          if (totalTxt) totalTxt.textContent = `● Total c/ alero: ${formatMedidaCorta(g.totalHalfRidgeCm)}`;
+
+          if (state.ridgeIncludeWall) {
+            if (tabLeftTxt) tabLeftTxt.textContent = `● Tabique: ${formatMedidaCorta(g.wallHeightCm)}`;
+            if (tabRightTxt) tabRightTxt.textContent = `● Tabique: ${formatMedidaCorta(g.wallHeightCm)}`;
+          } else {
+            if (tabLeftTxt) tabLeftTxt.textContent = "Tabique";
+            if (tabRightTxt) tabRightTxt.textContent = "Tabique";
+          }
+          return;
+        }
+
+        if (state.schemeMode === "stud") {
+          if (studGroup) studGroup.style.display = "";
+          const d = state.schemeData;
+          if (titleEl) titleEl.textContent = d.title;
+          const studTitle = document.getElementById("m5SvgStudTitle");
+          const studSpan = document.getElementById("m5SvgStudSpan");
+          const studMeta = document.getElementById("m5SvgStudMeta");
+          const container = document.getElementById("m5SvgStudsContainer");
+
+          if (studTitle) studTitle.textContent = `● Tabique · Paso ${d.pasoLabel} · Grosor solera ${d.tabCm} cm`;
+          if (studSpan) studSpan.textContent = `● Largo: ${formatMedidaCorta(d.largoMuroCm)} · Alt: ${formatMedidaCorta(d.altMuroCm)}`;
+          if (studMeta) studMeta.textContent = `● Pies: ${d.piesCount} · Corte montante: ${formatMedidaCorta(d.corteMontanteCm)}`;
+
+          if (container) {
+            const count = Math.min(18, Math.max(0, d.piesCount));
+            const startX = 44;
+            const endX = 556;
+            const stepX = count > 1 ? (endX - startX) / (count - 1) : 0;
+            let html = "";
+            for (let i = 0; i < count; i++) {
+              const x = (startX + i * stepX - 4).toFixed(1);
+              html += `<rect x="${x}" y="58" width="8" height="98" rx="1" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" stroke-width="1.2" />`;
+            }
+            container.innerHTML = html;
+          }
+          return;
+        }
+
+        if (state.schemeMode === "stair") {
+          if (stairGroup) stairGroup.style.display = "";
+          const d = state.schemeData;
+          if (titleEl) titleEl.textContent = d.title;
+          const sTitle = document.getElementById("m5SvgStairTitle");
+          const sRise = document.getElementById("m5SvgStairRise");
+          const sRun = document.getElementById("m5SvgStairRun");
+          const sPath = document.getElementById("m5SvgStairPath");
+          const sLimon = document.getElementById("m5SvgStairLimon");
+
+          if (sTitle) sTitle.textContent = `● Escalera · ${d.stairPelds} peldaños · Inclinación ${(d.stairAnguloDeg || 0).toFixed(1)}°`;
+          if (sRise) sRise.textContent = `● Alt: ${formatMedidaCorta(d.stairAltCm)}`;
+          if (sRun) {
+            sRun.textContent = `● Recorrido: ${formatMedidaCorta(d.stairRecorridoCm)} · CH ${d.stairChCm.toFixed(1)} · H ${d.stairHuellaCm.toFixed(1)} cm`;
+          }
+
+          if (sPath) {
+            const steps = Math.min(14, Math.max(1, d.stairPelds || 1));
+            const x0 = 75;
+            const y0 = 176;
+            const totalW = 380;
+            const totalH = 122;
+            const dx = totalW / steps;
+            const dy = totalH / steps;
+            let pts = `M ${x0} ${y0}`;
+            let cx = x0;
+            let cy = y0;
+            for (let i = 0; i < steps; i++) {
+              cy -= dy;
+              pts += ` L ${cx.toFixed(1)} ${cy.toFixed(1)}`;
+              cx += dx;
+              pts += ` L ${cx.toFixed(1)} ${cy.toFixed(1)}`;
+            }
+            sPath.setAttribute("d", pts);
+            if (sLimon) {
+              sLimon.setAttribute("x1", String(x0));
+              sLimon.setAttribute("y1", String(y0));
+              sLimon.setAttribute("x2", String(x0 + totalW));
+              sLimon.setAttribute("y2", String(y0 - totalH));
+            }
+          }
+        }
+      }
+
+      function updateUi() {
+        const modeEl = document.getElementById("m5LcdMode");
+        const memEl = document.getElementById("m5LcdMem");
+        const stepEl = document.getElementById("m5LcdStep");
+        const valEl = document.getElementById("m5LcdValue");
+        const pillUnit = document.getElementById("m5PillUnit");
+
+        if (modeEl) modeEl.textContent = state.lastMode;
+        if (memEl) memEl.textContent = `M: ${state.memory}`;
+        if (pillUnit) pillUnit.textContent = `UNIDAD: ${state.unit}`;
+
+        document.querySelectorAll("[data-m5-unit]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-m5-unit") === state.unit);
+        });
+
+        document.querySelectorAll("[data-m5-geo]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-m5-geo") === state.activeGeoBtn);
+        });
+
+        if (valEl) {
+          if (state.expr.trim()) {
+            const evaluated = evalExpr(state.expr);
+            valEl.textContent = state.expr.includes("+") || state.expr.includes("-") || state.expr.includes("*") || state.expr.includes("/")
+              ? `${state.expr} = ${formatCleanNum(evaluated)}`
+              : state.expr;
+          } else {
+            valEl.textContent = "0";
+          }
+        }
+
+        if (stepEl && state.lastMode === "ESTANDAR") {
+          stepEl.textContent = `Subida ${formatMedidaCorta(state.subidaCm)} · Corrida ${formatMedidaCorta(state.corridaCm)} · Pitch ${parseInputNum("m5CaidaPitch", 0)}" en 12`;
+        }
+
+        renderScheme();
+      }
+
+      function setDetailHtmlAndSpeak(title, htmlText, stepSummary, speakMsg) {
+        const titleEl = document.querySelector(".m5-detail-title");
+        const detailEl = document.getElementById("m5DetailText");
+        const stepEl = document.getElementById("m5LcdStep");
+        if (titleEl && title) titleEl.textContent = title;
+        if (detailEl) detailEl.innerHTML = htmlText;
+        if (stepEl && stepSummary) stepEl.textContent = stepSummary;
+        if (speakMsg) speak(speakMsg);
+      }
+
+      function setDetailAndSpeak(title, text, stepSummary, speakMsg) {
+        const escaped = String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        setDetailHtmlAndSpeak(title, escaped, stepSummary, speakMsg);
+      }
+
+      function buildStudSummary(largoCm, altCm, tabCm, pasoCm) {
+        const safeLargo = Math.max(0, largoCm || 0);
+        const safeAlt = Math.max(0, altCm || 0);
+        const safeTab = Math.max(0, tabCm || 0);
+        const safePaso = pasoCm > 0 ? pasoCm : 60;
+        const corteMontanteCm = safeAlt > 0 ? Math.max(0, safeAlt - 2 * safeTab) : 0;
+        const piesCount = safeLargo > 0 ? Math.floor(safeLargo / safePaso) + 1 : 0;
+        const tramosCompletos = safeLargo > 0 ? Math.floor(safeLargo / safePaso) : 0;
+        const restoCm = safeLargo > 0 ? Number((safeLargo - tramosCompletos * safePaso).toFixed(1)) : 0;
+        const pasoLabel = formatPasoLabel(safePaso);
+
+        const marcas = [];
+        if (safeLargo > 0 && piesCount > 0) {
+          const maxMarcas = Math.min(piesCount, 9);
+          for (let i = 0; i < maxMarcas; i++) {
+            const posCm = i * safePaso;
+            if (posCm <= safeLargo) {
+              marcas.push(formatMtsYCm(posCm));
+            }
+          }
+          if (piesCount > maxMarcas) {
+            marcas.push(`… ${formatMtsYCm(safeLargo)}`);
+          }
+        }
+
+        return {
+          largoCm: safeLargo,
+          altCm: safeAlt,
+          tabCm: safeTab,
+          pasoCm: safePaso,
+          pasoLabel,
+          corteMontanteCm,
+          piesCount,
+          tramosCompletos,
+          restoCm,
+          marcasTexto: marcas.length ? marcas.join(" · ") : "0 cm",
+        };
+      }
+
+      function handleGeoAction(action, opts) {
+        const options = opts || {};
+        const prevMode = state.lastMode;
+        state.activeGeoBtn = action;
+        const numInput = currentInputNumber();
+        const valCm = numInput !== null ? toCm(numInput) : null;
+
+        if (action === "subida") {
+          state.schemeMode = "subida";
+          state.lastMode = "SUBIDA";
+          if (valCm !== null && valCm >= 0) {
+            state.subidaCm = valCm;
+            if (valCm >= 50 && valCm <= 1000) {
+              state.stairAltCm = valCm;
+            }
+          }
+          const g = getRoofGeometryCm();
+          state.expr = formatCleanNum(fromCm(g.riseCm));
+          state.freshEntry = true;
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · SUBIDA",
+            `<span class="m5-c-neto">● Subida: ${formatMedidaCorta(g.riseCm)}</span> · <span class="m5-c-total">● Corrida: ${formatMedidaCorta(g.runCm)}</span> · Pitch ${g.pitchVal}"/12"\n<span class="m5-c-neto">● Diagonal pura: ${formatMedidaCorta(g.diagPrincipalCm)} · Cabio neto: ${formatMedidaCorta(g.diagConHalfRidgeCm)}</span> · <span class="m5-c-amber">● Pie derecho: ${formatMedidaCorta(g.pieDerechoCm)}</span>\n<span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span>`,
+            `● Subida: ${formatMedidaCorta(g.riseCm)} · Pie derecho ${formatMedidaCorta(g.pieDerechoCm)}`,
+            `Subida de ${formatMtsYCm(g.riseCm)}`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "corrida") {
+          state.schemeMode = "corrida";
+          state.lastMode = "CORRIDA";
+          if (valCm !== null && valCm >= 0) {
+            state.corridaCm = valCm;
+          }
+          const g = getRoofGeometryCm();
+          state.expr = formatCleanNum(fromCm(g.runCm));
+          state.freshEntry = true;
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · CORRIDA",
+            `<span class="m5-c-total">● Corrida horizontal: ${formatMedidaCorta(g.runCm)}</span> · <span class="m5-c-neto">● Subida: ${formatMedidaCorta(g.riseCm)}</span> · Caída: ${g.pitchVal}" en 12\n<span class="m5-c-total">● Diagonal pura: ${formatMedidaCorta(g.diagPrincipalCm)} · Alero: +${g.aleroHorizCm} cm</span> · <span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span>`,
+            `● Corrida: ${formatMedidaCorta(g.runCm)}`,
+            `Corrida de ${formatMtsYCm(g.runCm)}`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "diag") {
+          state.schemeMode = "diag";
+          state.lastMode = "DIAGONAL";
+          if (valCm !== null && valCm >= 0) {
+            if (state.corridaCm === 0) {
+              state.corridaCm = valCm;
+            } else if (state.subidaCm === 0 && parseInputNum("m5CaidaPitch", 0) === 0) {
+              state.subidaCm = valCm;
+            }
+          }
+          const g = getRoofGeometryCm();
+          const diagDisplayCm = g.diagTotalConAleroCm > 0 ? g.diagTotalConAleroCm : g.diagPrincipalCm;
+          state.expr = formatCleanNum(fromCm(diagDisplayCm));
+          state.freshEntry = true;
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · DIAGONAL",
+            `<span class="m5-c-total">● Diagonal pura (√Subida²+Corrida²): ${formatMedidaCorta(g.diagPrincipalCm)}</span> · <span class="m5-c-neto">● Cabio neto (desc. ½ viga ${g.vigaCm} cm): ${formatMedidaCorta(g.diagConHalfRidgeCm)}</span>\n<span class="m5-c-amber">● Total c/ alero (${g.aleroHorizCm} cm): ${formatMedidaCorta(g.totalHalfRidgeCm)}</span> · Factor: ${g.factor.toFixed(4)}\n<span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span>`,
+            `● Diag.: ${formatMedidaCorta(g.diagPrincipalCm)} · Neto ${formatMedidaCorta(g.diagConHalfRidgeCm)}`,
+            `Diagonal de ${formatMtsYCm(g.diagPrincipalCm)}`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "pend") {
+          state.schemeMode = "pend";
+          state.lastMode = "PENDIENTE %";
+          const g = getRoofGeometryCm();
+          let pct = g.runCm > 0 && state.subidaCm > 0 ? (state.subidaCm / g.runCm) * 100 : g.slopeRatio * 100;
+          let angle = g.runCm > 0 && state.subidaCm > 0 ? (Math.atan(state.subidaCm / g.runCm) * 180) / Math.PI : g.angleDeg;
+
+          if (numInput !== null && numInput > 0 && g.runCm === 0 && state.subidaCm === 0 && g.pitchVal === 0) {
+            pct = numInput;
+            angle = (Math.atan(pct / 100) * 180) / Math.PI;
+          }
+
+          state.expr = formatCleanNum(pct);
+          state.freshEntry = true;
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · PENDIENTE %",
+            `<span class="m5-c-neto">● Pendiente: ${pct.toFixed(1)}% (${g.pitchVal}" en 12)</span> · <span class="m5-c-total">● Corrida: ${formatMedidaCorta(g.runCm)}</span>\n<span class="m5-c-seat">● Ángulo corte plomo: ${angle.toFixed(1)}° · Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span>`,
+            `● Pendiente ${pct.toFixed(1)}% · Ángulo ${angle.toFixed(1)}°`,
+            `Pendiente de ${pct.toFixed(1)} por ciento`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "rafter") {
+          state.schemeMode = "rafter";
+          state.lastMode = "RAFTER";
+
+          const degInputEl = document.getElementById("m5RafterGrados");
+          const lenInputEl = document.getElementById("m5RafterLargoCm");
+          const pitchInputEl = document.getElementById("m5CaidaPitch");
+
+          if (!options.fromGradosInput && !options.fromLargoInput && !options.fromSentaderaInput) {
+            if (numInput !== null && numInput > 0) {
+              if (numInput <= 85 && (!degInputEl || parseFloat(degInputEl.value || "0") === 0)) {
+                if (degInputEl) degInputEl.value = String(numInput);
+              } else if (lenInputEl && parseFloat(lenInputEl.value || "0") === 0) {
+                lenInputEl.value = String(toCm(numInput));
+              }
+            }
+          }
+
+          let degVal = Math.max(0, parseInputNum("m5RafterGrados", 0));
+          if (options.fromGradosInput) {
+            const rad = (degVal * Math.PI) / 180;
+            const pitchFromDeg = Number((12 * Math.tan(rad)).toFixed(2));
+            if (pitchInputEl) pitchInputEl.value = String(pitchFromDeg);
+          } else if (degVal === 0) {
+            const gTemp = getRoofGeometryCm();
+            if (gTemp.angleDeg > 0 && degInputEl) {
+              degInputEl.value = gTemp.angleDeg.toFixed(1);
+              degVal = gTemp.angleDeg;
+            }
+          }
+
+          let largoCm = Math.max(0, parseInputNum("m5RafterLargoCm", 0));
+          if (largoCm === 0 && lenInputEl) {
+            const gTemp = getRoofGeometryCm();
+            const baseLen = gTemp.diagTotalConAleroCm > 0 ? gTemp.diagTotalConAleroCm : gTemp.diagPrincipalCm;
+            if (baseLen > 0) {
+              lenInputEl.value = baseLen.toFixed(1);
+              largoCm = baseLen;
+            }
+          }
+
+          const g = getRoofGeometryCm();
+          const radHandle = (degVal * Math.PI) / 180;
+          const factorHandle = degVal > 0 ? Math.sqrt(1 + Math.pow(Math.tan(radHandle), 2)) : g.factor;
+          const aleroDiagHandleCm = g.aleroHorizCm * factorHandle;
+          const sentaderaDiagHandleCm = g.seatHorizCm * factorHandle;
+          let rawHuinchaCola = 0;
+          if (largoCm > 0) {
+            if (g.runCm > 0) {
+              rawHuinchaCola = Math.min(largoCm, Math.max(0, aleroDiagHandleCm + g.runCm * factorHandle));
+            } else if (aleroDiagHandleCm > 0) {
+              rawHuinchaCola = Math.min(largoCm, Math.max(0, aleroDiagHandleCm + sentaderaDiagHandleCm));
+            } else {
+              rawHuinchaCola = Math.min(largoCm, Math.max(0, largoCm * 0.48));
+            }
+          }
+          const huinchaDesdeColaCm = Number(rawHuinchaCola.toFixed(1));
+          const huinchaDesdePuntaCm = largoCm > 0 ? Number(Math.max(0, largoCm - huinchaDesdeColaCm).toFixed(1)) : 0;
+
+          state.expr = degVal.toFixed(1);
+          state.freshEntry = true;
+
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · RAFTER",
+            `<span class="m5-c-amber">● Corte ángulo punta: ${degVal.toFixed(1)}°</span> · <span class="m5-c-total">● Pitch: ${g.pitchVal.toFixed(2)}" en 12</span> · <span class="m5-c-neto">● Largo: ${largoCm.toFixed(1)} cm</span>\n<span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span> · Corte plomo sentadera: ${g.seatPlomoCm.toFixed(2)} cm\n<span class="m5-c-total">● Huincha para sentadera: toma ${huinchaDesdeColaCm} cm desde la cola (o ${huinchaDesdePuntaCm} cm desde la punta)</span>`,
+            `● Rafter ${degVal.toFixed(1)}° · Largo ${largoCm.toFixed(1)}cm · Huincha sentadera ${huinchaDesdeColaCm}cm`,
+            `Rafter de ${degVal.toFixed(1)} grados, largo ${largoCm.toFixed(1)} centímetros, sentadera de ${g.seatHorizCm} centímetros, tomar huincha a ${huinchaDesdeColaCm} centímetros desde la cola`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "345") {
+          state.schemeMode = "corrida";
+          state.lastMode = "ESCUADRA 3-4-5";
+          const rawVal = numInput !== null && numInput > 0 ? numInput : 1;
+          let scale = rawVal;
+          let catACm = toCm(3 * scale);
+          let catBCm = toCm(4 * scale);
+          let hipCm = toCm(5 * scale);
+
+          if (Math.abs(rawVal - 3) < 0.0001 || Math.abs(rawVal - 4) < 0.0001 || Math.abs(rawVal - 5) < 0.0001) {
+            catACm = toCm(3);
+            catBCm = toCm(4);
+            hipCm = toCm(5);
+          }
+
+          state.expr = formatCleanNum(fromCm(hipCm));
+          state.freshEntry = true;
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · ESCUADRA 3-4-5",
+            `<span class="m5-c-neto">● Lado A: ${formatMedidaCorta(catACm)} · Diagonal (hipotenusa): ${formatMedidaCorta(hipCm)}</span>\n<span class="m5-c-total">● Lado B: ${formatMedidaCorta(catBCm)}</span> · <span class="m5-c-seat">● Escuadra exacta 90°</span>`,
+            `● Escuadra 3-4-5 · Diagonal ${formatMedidaCorta(hipCm)}`,
+            `Escuadra con diagonal de ${formatMtsYCm(hipCm)}`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "escalera") {
+          state.schemeMode = "stair";
+          state.lastMode = "ESCALERA";
+
+          let altCm = state.stairAltCm || (state.subidaCm >= 25 && state.subidaCm <= 1000 ? state.subidaCm : 0);
+          let recorridoDispCm = null;
+
+          if (!options.keepStairAlt && valCm !== null && valCm > 0) {
+            if (state.stairAltCm === 0 || valCm >= 25) {
+              altCm = valCm;
+              state.stairAltCm = altCm;
+            } else {
+              recorridoDispCm = valCm;
+            }
+          }
+
+          const s = calcStairData(altCm, recorridoDispCm);
+          state.stairAltCm = s.altCm;
+          state.schemeData = {
+            ...state.schemeData,
+            title: `Escalera · ${s.pelds} peldaños · Recorrido ${formatMedidaCorta(s.recorridoCm)}`,
+            stairPelds: s.pelds,
+            stairAltCm: s.altCm,
+            stairChCm: s.chRealCm,
+            stairHuellaCm: s.huellaCm,
+            stairRecorridoCm: s.recorridoCm,
+            stairAnguloDeg: s.anguloDeg,
+          };
+
+          state.expr = String(s.pelds);
+          state.freshEntry = true;
+          const ajusteHtml = s.ajusteTexto ? `<span class="m5-c-amber">${s.ajusteTexto}</span>` : "";
+          const chTag = s.chAuto ? " (auto)" : "";
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · ESCALERA",
+            `<span class="m5-c-neto">● Altura total: ${formatMedidaCorta(s.altCm)} · Peldaños: ${s.pelds} (${s.huellasCount} huellas)</span>\n<span class="m5-c-total">● Recorrido total (piso): ${formatMedidaCorta(s.recorridoCm)} · Huella: ${s.huellaCm.toFixed(1)} cm</span>\n<span class="m5-c-amber">● Contrahuella real${chTag}: ${s.chRealCm.toFixed(2)} cm · Vigas sug.: ${s.limonesSugeridos}</span>\n<span class="m5-c-seat">● Ángulo: ${s.anguloDeg.toFixed(1)}° · Largo viga inclinada: ${formatMedidaCorta(s.largoLimonCm)} · Paso: ${s.comodidad}</span>${ajusteHtml}`,
+            `● ${s.pelds} peldaños · CH ${s.chRealCm.toFixed(1)}cm · Recorrido ${formatMedidaCorta(s.recorridoCm)}`,
+            `Escalera de ${s.pelds} peldaños, contrahuella de ${s.chRealCm.toFixed(1)} centímetros y recorrido de ${formatMtsYCm(s.recorridoCm)}`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "tabique") {
+          state.schemeMode = "stud";
+          state.lastMode = "TABIQUE";
+
+          const tabCm = Math.max(0, parseInputNum("m5GrosorTabique", 0));
+          const altInputCm = Math.max(0, parseInputNum("m5AltTabiqueRidge", parseInputNum("m5AltTabiqueRidge2", 0)));
+
+          if (!options.keepStudDims) {
+            if (valCm !== null && valCm > 0) {
+              state.studLengthCm = valCm;
+              if (prevMode === "CORRIDA" || state.corridaCm === 0) {
+                state.corridaCm = valCm;
+              }
+            } else if (state.corridaCm > 0 && state.studLengthCm === 0) {
+              state.studLengthCm = state.corridaCm;
+            }
+          }
+
+          const altCm = altInputCm > 0 ? altInputCm : state.ridgeWallHeightCm;
+          if (altCm > 0) {
+            state.ridgeWallHeightCm = altCm;
+            state.ridgeIncludeWall = true;
+          }
+
+          const st = buildStudSummary(state.studLengthCm, altCm, tabCm, state.studStepCm);
+
+          state.schemeData = {
+            ...state.schemeData,
+            title: `Tabique · Largo ${formatMedidaCorta(st.largoCm)} · Paso ${st.pasoLabel} · ${st.piesCount} pies`,
+            largoMuroCm: st.largoCm,
+            altMuroCm: st.altCm,
+            corteMontanteCm: st.corteMontanteCm,
+            piesCount: st.piesCount,
+            pasoCm: st.pasoCm,
+            pasoLabel: st.pasoLabel,
+            tabCm: st.tabCm,
+          };
+
+          state.expr = String(st.piesCount);
+          state.freshEntry = true;
+          const restoTxt = st.restoCm > 0 ? ` · Sobrante/resto: ${st.restoCm} cm` : "";
+          setDetailHtmlAndSpeak(
+            `DETALLE DE OBRA · TABIQUE (PASO ${st.pasoLabel})`,
+            `<span class="m5-c-neto">● Largo: ${formatMedidaCorta(st.largoCm)}</span> · <span class="m5-c-total">● Alto: ${formatMedidaCorta(st.altCm)}</span> · <span class="m5-c-amber">● Pies/montantes: ${st.piesCount}</span>\n<span class="m5-c-neto">● Grosor solera: ${st.tabCm} cm · Corte montante: ${formatMedidaCorta(st.corteMontanteCm)}</span> · <span class="m5-c-seat">● Paso: ${st.pasoLabel} (${st.tramosCompletos} tramos${restoTxt})</span>\n<span class="m5-c-total">● Marcas a ${st.pasoLabel}: ${st.marcasTexto}</span>`,
+            `● Largo ${formatMedidaCorta(st.largoCm)} · Alt ${formatMedidaCorta(st.altCm)} · ${st.piesCount} pies a ${st.pasoLabel}`,
+            `Tabique de ${formatMtsYCm(st.largoCm)} de largo y ${formatMtsYCm(st.altCm)} de alto, ${st.piesCount} pies a ${st.pasoLabel}`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "hormigon") {
+          state.schemeMode = "concrete";
+          state.lastMode = "HORMIGÓN M3";
+
+          const largoInputEl = document.getElementById("m5ConcLargo");
+          let largoM = Math.max(0, parseInputNum("m5ConcLargo", 0));
+
+          if (!options.keepConcDims) {
+            if (valCm !== null && valCm > 0) {
+              state.corridaCm = valCm;
+              largoM = Number((valCm / 100).toFixed(2));
+              if (largoInputEl) largoInputEl.value = String(largoM);
+            } else if (largoM > 0) {
+              state.corridaCm = largoM * 100;
+            } else if (state.corridaCm > 0) {
+              largoM = Number((state.corridaCm / 100).toFixed(2));
+              if (largoInputEl) largoInputEl.value = String(largoM);
+            }
+          } else if (largoM > 0) {
+            state.corridaCm = largoM * 100;
+          }
+
+          const grosorInputEl = document.getElementById("m5ConcGrosor");
+          let grosorCm = state.concGrosorCm;
+          if (grosorInputEl) {
+            const parsedG = parseFloat(String(grosorInputEl.value || "").replace(",", "."));
+            if (Number.isFinite(parsedG) && parsedG > 0) {
+              grosorCm = parsedG;
+              state.concGrosorCm = parsedG;
+            }
+          }
+
+          const anchoM = Math.max(0, parseInputNum("m5ConcAncho", 0));
+          const capLitros = Math.max(0, parseInputNum("m5CapCarretilla", 0));
+          const mermaPct = Math.max(0, parseInputNum("m5ConcMerma", 10));
+          const m3Direct = anchoM === 0 && largoM === 0 && numInput !== null && numInput > 0 ? numInput : 0;
+
+          const c = calcConcreteData(m3Direct, largoM, anchoM, grosorCm, capLitros, mermaPct);
+
+          state.schemeData = {
+            ...state.schemeData,
+            title: `Hormigón · ${c.m3.toFixed(2)} m³ (+${c.mermaPct}%) · ${c.sacos25} sacos · ~${c.carrMezcla} carr.`,
+            concLargoM: c.largoM,
+            concAnchoM: c.anchoM,
+            concM3: c.m3,
+            concLitros: c.litros,
+            concSacos25: c.sacos25,
+            concArenaM3: c.arenaM3,
+            concRipioM3: c.ripioM3,
+            concCarrMezcla: c.carrMezcla,
+            concCarrArena: c.carrArena,
+            concCarrRipio: c.carrRipio,
+            concGrosorCm: c.grosorCm,
+            concMermaPct: c.mermaPct,
+            concCapL: c.capLitros,
+          };
+
+          state.expr = c.m3.toFixed(2);
+          state.freshEntry = true;
+          const capNota = c.hasCustomCap ? `${c.capLitros} L` : `${c.capLitros} L base`;
+          setDetailHtmlAndSpeak(
+            `DETALLE DE OBRA · HORMIGÓN (VIVIENDA · +${c.mermaPct}% MERMA)`,
+            `<span class="m5-c-total">● Largo: ${c.largoM.toFixed(2)} m · ● Ancho: ${c.anchoM.toFixed(2)} m</span> · <span class="m5-c-seat">● Grosor: ${c.grosorCm} cm</span> · <span class="m5-c-neto">● Vol. c/ merma: ${c.m3.toFixed(2)} m³ (${Math.round(c.litros)} L)</span>\n<span class="m5-c-amber">● Sacos cemento (25 kg, ~225 kg/m³): ${c.sacos25} sacos</span> · <span class="m5-c-total">● Arena: ${c.arenaM3.toFixed(2)} m³ (~${c.carrArena} carr.)</span> · <span class="m5-c-neto">● Ripio: ${c.ripioM3.toFixed(2)} m³ (~${c.carrRipio} carr.)</span>\n<span class="m5-c-seat">● Carretilladas mezcla (${capNota}): ~${c.carrMezcla} carretilladas</span>`,
+            `● ${c.largoM.toFixed(2)}×${c.anchoM.toFixed(2)}m · ${c.grosorCm}cm · +${c.mermaPct}% · ${c.m3.toFixed(2)} m³`,
+            `Hormigón de ${c.m3.toFixed(2)} metros cúbicos con ${c.mermaPct} por ciento de merma, ${c.sacos25} sacos de 25 kilos, ${c.arenaM3.toFixed(2)} metros cúbicos de arena, ${c.ripioM3.toFixed(2)} metros cúbicos de ripio y unas ${c.carrMezcla} carretilladas`
+          );
+          updateUi();
+          return;
+        }
+
+        if (action === "ridge") {
+          state.schemeMode = "ridge";
+          state.schemeData.title = "Corte transversal Viga central, pie derecho central, cabios y sentadera";
+          state.lastMode = "VIGA CENTRAL";
+
+          const g = getRoofGeometryCm();
+          const soleraCm = Number.isFinite(g.tabCm) ? g.tabCm : 0;
+          const descHalfViga = Number.isFinite(g.descHalfRidgeDiagCm) ? g.descHalfRidgeDiagCm : 0;
+          state.expr = formatCleanNum(fromCm(g.diagConHalfRidgeCm));
+          state.freshEntry = true;
+
+          if (state.ridgeIncludeWall) {
+            const soleraHtml = soleraCm > 0
+              ? ` · <span class="m5-c-neto">● Grosor solera: ${soleraCm} cm · Corte montante: ${formatMedidaCorta(g.largoMontanteCm)}</span>`
+              : ` · <span class="m5-c-neto">● Corte montante: ${formatMedidaCorta(g.largoMontanteCm)}</span>`;
+            setDetailHtmlAndSpeak(
+              "DETALLE DE OBRA · VIGA CENTRAL + TABIQUE",
+              `<span class="m5-c-total">● Tabique: ${formatMedidaCorta(g.wallHeightCm)}</span>${soleraHtml} · <span class="m5-c-amber">● Suelo a viga central: ${formatMedidaCorta(g.alturaTotalCumbreraCm)}</span>\n<span class="m5-c-amber">● Pie derecho central: ${formatMedidaCorta(g.pieDerechoCm)}</span> · <span class="m5-c-total">● Grosor viga central: ${g.vigaCm.toFixed(1)} cm</span> · Desc. ½ viga: -${descHalfViga.toFixed(2)} cm\n<span class="m5-c-neto">● Cabio neto (2 aguas): ${formatMedidaCorta(g.diagConHalfRidgeCm)}</span> · <span class="m5-c-total">● Total c/ alero (${g.aleroHorizCm} cm): ${formatMedidaCorta(g.totalHalfRidgeCm)}</span> · Corte plomo: ${g.angleDeg.toFixed(1)}°\n<span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span>`,
+              `Tabique ${formatMedidaCorta(g.wallHeightCm)} · Montante ${formatMedidaCorta(g.largoMontanteCm)} · Viga central ${formatMedidaCorta(g.alturaTotalCumbreraCm)}`,
+              `Tabique de ${formatMtsYCm(g.wallHeightCm)}, corte de montante de ${formatMtsYCm(g.largoMontanteCm)}, altura suelo a viga central de ${formatMtsYCm(g.alturaTotalCumbreraCm)}, pie derecho de ${formatMtsYCm(g.pieDerechoCm)}`
+            );
+          } else {
+            setDetailHtmlAndSpeak(
+              "DETALLE DE OBRA · VIGA CENTRAL A DOS AGUAS",
+              `<span class="m5-c-total">● Grosor viga central: ${g.vigaCm.toFixed(1)} cm</span> · Desc. ½ viga (2 aguas): -${descHalfViga.toFixed(2)} cm\n<span class="m5-c-neto">● Cabio neto (2 aguas): ${formatMedidaCorta(g.diagConHalfRidgeCm)}</span> · <span class="m5-c-total">● Total c/ alero (${g.aleroHorizCm} cm): ${formatMedidaCorta(g.totalHalfRidgeCm)}</span>\n<span class="m5-c-amber">● Pie derecho central: ${formatMedidaCorta(g.pieDerechoCm)}</span> · Corte plomo: ${g.angleDeg.toFixed(1)}°\n<span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span>`,
+              `Viga central ${g.vigaCm} cm · Cabio ${formatMedidaCorta(g.diagConHalfRidgeCm)} · Sentadera ${g.seatHorizCm} cm punto rojo ↓`,
+              `Viga central de ${g.vigaCm} centímetros, cabio neto de ${formatMtsYCm(g.diagConHalfRidgeCm)}, total con alero de ${formatMtsYCm(g.totalHalfRidgeCm)}, sentadera de ${g.seatHorizCm} centímetros desde el punto rojo hacia abajo`
+            );
+          }
+          updateUi();
+          return;
+        }
+
+        if (action === "sentadera") {
+          state.schemeMode = "ridge";
+          state.schemeData.title = "Corte transversal · Sentadera (birdsmouth)";
+          state.lastMode = "SENTADERA";
+          const g = getRoofGeometryCm();
+          state.expr = formatCleanNum(fromCm(g.desdeAleroInicioCm));
+          state.freshEntry = true;
+          setDetailHtmlAndSpeak(
+            "DETALLE DE OBRA · SENTADERA (BIRDSMOUTH)",
+            `<span class="m5-c-total">● Huincha desde alero: ${formatMedidaCorta(g.desdeAleroInicioCm)} a ${formatMedidaCorta(g.desdeAleroFinCm)}</span> · <span class="m5-c-neto">● Desde viga central: ${formatMedidaCorta(g.desdeCumbreraCm)}</span>\n<span class="m5-c-seat">● Sentadera: ${g.seatHorizCm} cm desde el punto rojo hacia abajo</span> · Corte plomo: ${g.seatPlomoCm.toFixed(2)} cm`,
+            `Huincha desde alero: ${g.desdeAleroInicioCm.toFixed(1)} cm · Sentadera ${g.seatHorizCm} cm punto rojo ↓`,
+            `Sentadera a ${g.desdeAleroInicioCm.toFixed(1)} centímetros desde el alero, ${g.seatHorizCm} centímetros desde el punto rojo hacia abajo`
+          );
+          updateUi();
+        }
+      }
+
+      function handleKey(key) {
+        if (key === "AC") {
+          state.expr = "";
+          state.freshEntry = false;
+          state.subidaCm = 0;
+          state.stairAltCm = 0;
+          state.corridaCm = 0;
+          state.studLengthCm = 0;
+          state.ridgeIncludeWall = false;
+          state.lastMode = "ESTANDAR";
+          state.activeGeoBtn = "";
+          state.schemeMode = "none";
+          state.schemeData.title = DEFAULT_SCHEME_TITLE;
+          updateUi();
+          return;
+        }
+        if (key === "CE") {
+          state.expr = "";
+          state.freshEntry = false;
+          updateUi();
+          return;
+        }
+        if (key === "BACK") {
+          state.freshEntry = false;
+          state.expr = state.expr.slice(0, -1);
+          updateUi();
+          return;
+        }
+        if (key === "M+") {
+          const val = currentInputNumber();
+          if (val !== null) {
+            state.memory = Number((state.memory + val).toFixed(4));
+            showToast(`Guardado en memoria: ${state.memory}`);
+            updateUi();
+          }
+          return;
+        }
+        if (key === "=") {
+          if (!state.expr.trim()) return;
+          const res = evalExpr(state.expr);
+          state.expr = formatCleanNum(res);
+          state.freshEntry = true;
+          updateUi();
+          speak(`Resultado ${state.expr}`);
+          return;
+        }
+
+        const ops = ["+", "-", "*", "/"];
+        if (ops.includes(key)) {
+          state.freshEntry = false;
+          if (!state.expr) {
+            if (key === "-") state.expr = "-";
+            updateUi();
+            return;
+          }
+          const lastChar = state.expr.slice(-1);
+          if (ops.includes(lastChar)) {
+            state.expr = state.expr.slice(0, -1) + key;
+          } else {
+            state.expr += key;
+          }
+          updateUi();
+          return;
+        }
+
+        if (key === ".") {
+          if (state.freshEntry) {
+            state.expr = "0.";
+            state.freshEntry = false;
+            updateUi();
+            return;
+          }
+          const parts = state.expr.split(/[+\-*/]/);
+          const currentPart = parts[parts.length - 1] || "";
+          if (!currentPart.includes(".")) {
+            state.expr = state.expr ? state.expr + "." : "0.";
+          }
+          updateUi();
+          return;
+        }
+
+        if (state.freshEntry) {
+          state.expr = key;
+          state.freshEntry = false;
+        } else {
+          state.expr += key;
+        }
+        updateUi();
+      }
+
+      function setupVoice() {
+        const voiceBtn = document.getElementById("m5BtnVoice");
+        const pillVoice = document.getElementById("m5PillVoice");
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRec) {
+          if (pillVoice) pillVoice.textContent = "VOZ: NO SOPORTADA";
+          if (voiceBtn) {
+            voiceBtn.addEventListener("click", () => showToast("Tu navegador no soporta dictado por voz"));
+          }
+          return;
+        }
+
+        recognition = new SpeechRec();
+        recognition.lang = "es-CL";
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+          isListening = true;
+          if (voiceBtn) {
+            voiceBtn.textContent = "Escuchando...";
+            voiceBtn.classList.add("listening");
+          }
+          if (pillVoice) pillVoice.textContent = "VOZ: ESCUCHANDO";
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          if (voiceBtn) {
+            voiceBtn.textContent = "Voz: Dictar";
+            voiceBtn.classList.remove("listening");
+          }
+          if (pillVoice) pillVoice.textContent = "VOZ: LISTA";
+        };
+
+        recognition.onerror = () => {
+          isListening = false;
+          showToast("No se pudo escuchar bien, intenta de nuevo");
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = (event.results[0][0].transcript || "").toLowerCase().trim();
+          const numMatch = transcript.match(/(\d+(?:[.,]\d+)?)/);
+          if (numMatch) {
+            state.expr = numMatch[1].replace(",", ".");
+            state.freshEntry = false;
+          }
+
+          if (transcript.includes("escalera")) {
+            handleGeoAction("escalera");
+          } else if (transcript.includes("rafter")) {
+            handleGeoAction("rafter");
+          } else if (transcript.includes("viga") || transcript.includes("ridge") || transcript.includes("cumbrera") || transcript.includes("pie derecho") || transcript.includes("puntal")) {
+            handleGeoAction("ridge");
+          } else if (transcript.includes("sentadera")) {
+            handleGeoAction("sentadera");
+          } else if (transcript.includes("tabique")) {
+            handleGeoAction("tabique");
+          } else if (transcript.includes("diagonal")) {
+            handleGeoAction("diag");
+          } else if (transcript.includes("subida") || transcript.includes("altura")) {
+            handleGeoAction("subida");
+          } else if (transcript.includes("corrida")) {
+            handleGeoAction("corrida");
+          } else if (transcript.includes("pendiente")) {
+            handleGeoAction("pend");
+          } else if (transcript.includes("hormig")) {
+            handleGeoAction("hormigon");
+          } else if (transcript.includes("borrar") || transcript.includes("limpiar")) {
+            handleKey("AC");
+          } else {
+            updateUi();
+            showToast(`Dictado: "${transcript}"`);
+          }
+        };
+
+        if (voiceBtn) {
+          voiceBtn.addEventListener("click", () => {
+            try {
+              if (isListening) recognition.stop();
+              else recognition.start();
+            } catch (_e) {}
+          });
+        }
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("[data-m5-key]").forEach((btn) => {
+          btn.addEventListener("click", () => handleKey(btn.getAttribute("data-m5-key")));
+        });
+
+        document.querySelectorAll("[data-m5-geo]").forEach((btn) => {
+          btn.addEventListener("click", () => handleGeoAction(btn.getAttribute("data-m5-geo")));
+        });
+
+        document.querySelectorAll("[data-m5-step]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const stepVal = parseFloat(btn.getAttribute("data-m5-step") || "60");
+            if (Number.isFinite(stepVal) && stepVal > 0) {
+              state.studStepCm = stepVal;
+              if (state.schemeMode === "stud") {
+                handleGeoAction("tabique", { keepStudDims: true });
+              } else {
+                updateUi();
+              }
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-m5-grosor]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const gVal = parseFloat(btn.getAttribute("data-m5-grosor") || "10");
+            if (Number.isFinite(gVal) && gVal > 0) {
+              state.concGrosorCm = gVal;
+              const gInp = document.getElementById("m5ConcGrosor");
+              if (gInp) gInp.value = String(gVal);
+              if (state.schemeMode === "concrete") {
+                handleGeoAction("hormigon", { keepConcDims: true });
+              } else {
+                updateUi();
+              }
+            }
+          });
+        });
+
+        ["m5ConcLargo", "m5ConcAncho", "m5ConcGrosor", "m5ConcMerma"].forEach((id) => {
+          const inp = document.getElementById(id);
+          if (inp) {
+            inp.addEventListener("input", () => {
+              if (id === "m5ConcGrosor") {
+                const v = parseFloat(String(inp.value || "").replace(",", "."));
+                if (Number.isFinite(v) && v > 0) state.concGrosorCm = v;
+              }
+              if (state.schemeMode === "concrete") {
+                handleGeoAction("hormigon", { keepConcDims: true });
+              }
+            });
+          }
+        });
+
+        document.querySelectorAll("[data-m5-unit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.unit = btn.getAttribute("data-m5-unit") || "cm";
+            updateUi();
+            showToast(`Unidad cambiada a ${state.unit}`);
+          });
+        });
+
+        const rafterDegEl = document.getElementById("m5RafterGrados");
+        if (rafterDegEl) {
+          rafterDegEl.addEventListener("input", () => {
+            if (state.schemeMode === "rafter") {
+              handleGeoAction("rafter", { fromGradosInput: true });
+            } else {
+              updateUi();
+            }
+          });
+        }
+
+        const rafterLenEl = document.getElementById("m5RafterLargoCm");
+        if (rafterLenEl) {
+          rafterLenEl.addEventListener("input", () => {
+            if (state.schemeMode === "rafter") {
+              handleGeoAction("rafter", { fromLargoInput: true });
+            } else {
+              updateUi();
+            }
+          });
+        }
+
+        ["m5SentaderaCm", "m5SentaderaCmRidge"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", () => {
+              syncSentaderaInputs(id);
+              if (state.schemeMode === "rafter") {
+                handleGeoAction("rafter", { fromSentaderaInput: true });
+              } else if (state.schemeMode === "ridge") {
+                handleGeoAction("ridge");
+              } else {
+                updateUi();
+              }
+            });
+          }
+        });
+
+        ["m5AltTabiqueRidge", "m5AltTabiqueRidge2"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", () => {
+              syncAltTabiqueInputs(id);
+              const v = parseFloat(String(el.value || "").replace(",", "."));
+              if (Number.isFinite(v) && v > 0) {
+                state.ridgeWallHeightCm = v;
+                state.ridgeIncludeWall = true;
+              } else {
+                state.ridgeWallHeightCm = 0;
+                state.ridgeIncludeWall = false;
+              }
+              if (state.schemeMode === "stud") {
+                handleGeoAction("tabique", { keepStudDims: true });
+              } else if (state.schemeMode === "ridge") {
+                handleGeoAction("ridge", { fromWallInput: true });
+              } else {
+                updateUi();
+              }
+            });
+          }
+        });
+
+        ["m5GrosorViga", "m5GrosorTabique", "m5CaidaPitch", "m5CapCarretilla", "m5AleroCm", "m5HuellaCm", "m5ContrahuellaCm"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", () => {
+              if (state.schemeMode === "stair" && (id === "m5HuellaCm" || id === "m5ContrahuellaCm")) {
+                handleGeoAction("escalera", { keepStairAlt: true });
+              } else if (state.schemeMode === "stud" && id === "m5GrosorTabique") {
+                handleGeoAction("tabique", { keepStudDims: true });
+              } else if (state.schemeMode === "ridge") {
+                handleGeoAction("ridge");
+              } else if (state.schemeMode === "rafter") {
+                handleGeoAction("rafter");
+              } else if (state.schemeMode === "concrete" && id === "m5CapCarretilla") {
+                handleGeoAction("hormigon", { keepConcDims: true });
+              } else {
+                updateUi();
+              }
+            });
+          }
+        });
+
+        const scaleBtn = document.getElementById("m5ScaleBtn");
+        if (scaleBtn) {
+          scaleBtn.addEventListener("click", () => {
+            const html = document.documentElement;
+            const next = html.getAttribute("data-num-scale") === "large" ? "normal" : "large";
+            html.setAttribute("data-num-scale", next);
+            showToast(next === "large" ? "Números grandes activados" : "Tamaño normal activado");
+          });
+        }
+
+        const themeBtn = document.getElementById("m5ThemeBtn");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+            const isLight = document.body.classList.contains("light-theme");
+            themeBtn.textContent = isLight ? "🌙" : "☀️";
+            showToast(isLight ? "Tema claro" : "Tema oscuro");
+          });
+        }
+
+        const copyBtn = document.getElementById("m5CopyBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const detail = document.getElementById("m5DetailText")?.textContent || "";
+            const lcd = document.getElementById("m5LcdValue")?.textContent || "";
+            const text = `Construction 6 (${lcd})\n${detail.trim()}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(() => showToast("Copiado al portapapeles")).catch(() => showToast(lcd));
+            } else {
+              showToast(lcd);
+            }
+          });
+        }
+
+        const installBtn = document.getElementById("m5InstallBtn");
+        if (installBtn) {
+          installBtn.addEventListener("click", async () => {
+            if (deferredInstallPrompt) {
+              deferredInstallPrompt.prompt();
+              await deferredInstallPrompt.userChoice.catch(() => {});
+              deferredInstallPrompt = null;
+            } else {
+              showToast("En el menú del navegador puedes 'Agregar a pantalla de inicio'");
+            }
+          });
+        }
+
+        const readBtn = document.getElementById("m5BtnRead");
+        if (readBtn) {
+          readBtn.addEventListener("click", () => {
+            state.readLoud = !state.readLoud;
+            readBtn.textContent = state.readLoud ? "Leer: ON" : "Leer: OFF";
+            readBtn.classList.toggle("muted", !state.readLoud);
+            showToast(state.readLoud ? "Lectura en voz alta activada" : "Lectura en voz alta apagada");
+          });
+        }
+
+        const resetBtn = document.getElementById("m5BtnReset");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.expr = "";
+            state.freshEntry = false;
+            state.memory = 0;
+            state.subidaCm = 0;
+            state.stairAltCm = 0;
+            state.corridaCm = 0;
+            state.studLengthCm = 0;
+            state.studStepCm = 60;
+            state.concGrosorCm = 10;
+            state.ridgeWallHeightCm = 0;
+            state.ridgeIncludeWall = false;
+            state.lastMode = "ESTANDAR";
+            state.activeGeoBtn = "";
+            state.schemeMode = "none";
+            state.schemeData = {
+              ...state.schemeData,
+              title: DEFAULT_SCHEME_TITLE,
+              ridgeLabel: "Viga central",
+              largoMuroCm: 0,
+              altMuroCm: 0,
+              corteMontanteCm: 0,
+              piesCount: 0,
+              pasoCm: 60,
+              pasoLabel: "60 cm",
+              tabCm: 0,
+              stairPelds: 0,
+              stairAltCm: 0,
+              stairChCm: 0,
+              stairHuellaCm: 0,
+              stairRecorridoCm: 0,
+              stairAnguloDeg: 0,
+              concLargoM: 0,
+              concAnchoM: 0,
+              concM3: 0,
+              concLitros: 0,
+              concSacos25: 0,
+              concRipioM3: 0,
+              concCarrMezcla: 0,
+              concCarrRipio: 0,
+              concGrosorCm: 10,
+              concCapL: 0,
+            };
+
+            const zeros = {
+              m5GrosorViga: "0",
+              m5GrosorTabique: "0",
+              m5CaidaPitch: "0",
+              m5RafterGrados: "0",
+              m5RafterLargoCm: "0",
+              m5AltTabiqueRidge: "0",
+              m5AltTabiqueRidge2: "0",
+              m5CapCarretilla: "0",
+              m5AleroCm: "0",
+              m5HuellaCm: "0",
+              m5ContrahuellaCm: "0",
+              m5SentaderaCm: "0",
+              m5SentaderaCmRidge: "0",
+              m5ConcLargo: "0",
+              m5ConcAncho: "0",
+              m5ConcGrosor: "10",
+              m5ConcMerma: "10",
+            };
+            Object.entries(zeros).forEach(([id, val]) => {
+              const inp = document.getElementById(id);
+              if (inp) inp.value = val;
+            });
+
+            setDetailAndSpeak(
+              "DETALLE DE OBRA",
+              'Toca un modo de obra para desplegar sus opciones · Tabique con modulado a 40, 50, 60 cm y 16" · Pie derecho central incluido.',
+              'Corrida 0.0 cm · Pitch 0" en 12',
+              ""
+            );
+            updateUi();
+            showToast("Calculadora y parámetros reiniciados a 0");
+          });
+        }
+
+        setupVoice();
+      }
+
+      setupPwa();
+      bindEvents();
+      updateUi();
+    })();
+  </script>
+</body>
+</html>
